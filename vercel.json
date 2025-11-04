@@ -22,12 +22,5 @@
       "src": "/(.*)",
       "dest": "frontend/dist/index.html"
     }
-  ],
-  "env": {
-    "DATABASE_URL": "@database_url",
-    "JWT_SECRET": "@jwt_secret",
-    "BCRYPT_ROUNDS": "10",
-    "CORS_ORIGIN": "@cors_origin",
-    "NODE_ENV": "production"
-  }
+  ]
 }
