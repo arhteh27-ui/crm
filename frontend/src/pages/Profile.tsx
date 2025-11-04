@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Upload, Clock, Bell, User as UserIcon, Trash2, Edit, Star, BookOpen, MessageSquare } from 'lucide-react';
+import { Upload, Clock, Bell, User as UserIcon, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuthStore } from '../store/authStore';
 import { clientService, userService } from '../services';
@@ -21,36 +21,36 @@ interface CallbackClient {
     inn?: string;
 }
 
-interface Notebook {
-    id: number;
-    client_id: number;
-    content: string;
-    created_at: string;
-    client_name?: string;
-}
+// interface Notebook {
+//     id: number;
+//     client_id: number;
+//     content: string;
+//     created_at: string;
+//     client_name?: string;
+// }
 
-interface Speech {
-    id: number;
-    title: string;
-    content: string;
-    is_favorite: boolean;
-    created_at: string;
-}
+// interface Speech {
+//     id: number;
+//     title: string;
+//     content: string;
+//     is_favorite: boolean;
+//     created_at: string;
+// }
 
 export const Profile: React.FC = () => {
     const { user, updateUser } = useAuthStore();
     const [avatarUrl, setAvatarUrl] = useState(user?.avatar_url || '');
     const [callbackClients, setCallbackClients] = useState<CallbackClient[]>([]);
     const [transferredClients, setTransferredClients] = useState<CallbackClient[]>([]);
-    const [notebooks] = useState<Notebook[]>([]);
-    const [speeches] = useState<Speech[]>([]);
+    // const [notebooks] = useState<Notebook[]>([]);
+    // const [speeches] = useState<Speech[]>([]);
 
     // Модальные окна
     const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
-    const [selectedCallback] = useState<CallbackClient | null>(null);
-    const [selectedTransfer] = useState<CallbackClient | null>(null);
-    const [selectedNotebook] = useState<Notebook | null>(null);
-    const [selectedSpeech] = useState<Speech | null>(null);
+    // const [selectedCallback] = useState<CallbackClient | null>(null);
+    // const [selectedTransfer] = useState<CallbackClient | null>(null);
+    // const [selectedNotebook] = useState<Notebook | null>(null);
+    // const [selectedSpeech] = useState<Speech | null>(null);
 
     useEffect(() => {
         loadCallbackClients();

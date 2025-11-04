@@ -139,11 +139,11 @@ export const AdminDatabases: React.FC = () => {
         }
     };
 
-    const handleAssign = async (databaseId: number) => {
-        setSelectedDatabases([databaseId]);
-        setSelectedManagers([]);
-        setIsAssignModalOpen(true);
-    };
+    // const handleAssign = async (databaseId: number) => {
+    //     setSelectedDatabases([databaseId]);
+    //     setSelectedManagers([]);
+    //     setIsAssignModalOpen(true);
+    // };
 
     const handleConfirmAssign = async () => {
         if (selectedDatabases.length === 0) {

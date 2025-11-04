@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
     Phone, Users as UsersIcon, Copy, ExternalLink, User as UserIcon, Globe, X, Building,
-    Calendar, Mail, ShieldCheck, Car, Tag, ChevronDown, ChevronUp, Loader, ServerCrash,
+    Calendar, Mail, ShieldCheck, Car, ChevronDown, ChevronUp, Loader, ServerCrash,
     Voicemail, Bot, Clock, UserPlus, ArrowRightCircle, Info, Briefcase, Wallet, Link as LinkIcon,
     PhoneMissed, AlertCircle, UserX, PhoneForwarded, CheckCircle2
 } from 'lucide-react';
@@ -825,9 +825,9 @@ export const ManagerCall: React.FC = () => {
                                 }}
                                 onMouseEnter={(e) => {
                                     const button = e.currentTarget;
-                                    const iconEl = button.querySelector('svg');
+                                    const iconEl = button.querySelector('svg') as SVGSVGElement | null;
                                     if (iconEl) {
-                                        (iconEl as HTMLElement).style.animation = `${animation} 0.6s ease`;
+                                        (iconEl as any).style.animation = `${animation} 0.6s ease`;
                                     }
                                     // Добавляем градиент при наведении
                                     if (variant.includes('outline')) {
@@ -841,9 +841,9 @@ export const ManagerCall: React.FC = () => {
                                 }}
                                 onMouseLeave={(e) => {
                                     const button = e.currentTarget;
-                                    const iconEl = button.querySelector('svg');
+                                    const iconEl = button.querySelector('svg') as SVGSVGElement | null;
                                     if (iconEl) {
-                                        (iconEl as HTMLElement).style.animation = '';
+                                        (iconEl as any).style.animation = '';
                                     }
                                     // Убираем эффекты
                                     button.style.background = '';
