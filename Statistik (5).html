@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика ARHITEKTOR CRM</title>
+    
+    <!-- Подключаем шрифты и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Библиотека для календаря -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css"> -->
+
+    <!-- Библиотека для диаграмм -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            /* Шрифты */
+            --font-body: 'Inter', sans-serif;
+            --font-heading: 'Oswald', sans-serif;
+
+            /* Цвета (тёмная тема по умолчанию) */
+            --color-bg: #1a1a1a;
+            --color-bg-card: #1e1e1eff;
+            --color-text-main: #ffffffde;
+            --color-text-second: #8a8a8ad9;
+            --color-accent: #ffd700;
+            --color-success: #4caf50;
+            --color-danger: #f44336;
+            --color-border-light: #333333;
+            --color-bg-light: #2a2a2a;
+
+            /* Тени */
+            --shadow-main: 0 12px 12px rgba(0,0,0,0.4);
+            --shadow-card: 0 8px 8px rgba(0,0,0,0.3);
+            --shadow-input: 0 4px 4px rgba(0,0,0,0.2);
+            --shadow-button: 0 6px 6px rgba(0,0,0,0.25);
+            --shadow-hover: 0 16px 20px rgba(0,0,0,0.5);
+            --shadow-active: inset 0 4px 8px rgba(0,0,0,0.3);
+            --shadow-focus: 0 0 0 3px rgba(255,215,0,0.15);
+            --shadow-canvas-color: rgba(0,0,0,0.45);
+
+            /* Бордюры и скругления */
+            --border: 1px solid var(--color-border-light);
+            --border-card: 20px;
+            --border-radius-card: var(--border-card);
+            --border-input: 15px;
+            --border-button: 12px;
+            --border-icon: 50%;
+            --border-radius-element: 12px;
+
+            /* Отступы / размеры */
+            --gap1: 8px;
+            --gap2: 12px;
+            --gap3: 20px;
+            --gap4: 50px;
+
+            --padding-button: 12px 20px;
+            --padding-main: 20px;
+            --padding-card: 25px;
+            --padding-input: 15px;
+            --padding-zero: 0px;
+
+            --margin-main: 30px;
+            --margin-card: 20px;
+            --margin-top: 50px;
+            --margin-zero: 0px;
+
+            /* Текст */
+            --size-text-h1: 1.5rem;
+            --weight-text-h1: 600;
+            --size-text-h2: 1.2rem;
+            --weight-text-h2: 500;
+            --size-text-h3: 0.9rem;
+            --weight-text-h3: 400;
+            --size-text-base: 1rem;
+            --size-stat-value: 3rem;
+
+            /* Контейнеры */
+            --full-width: 100%;
+            --width-container: 70vw;
+            --max-width-container: 1400px;
+            --min-width-container: 840px;
+
+            --width: 90%;
+            --height: 90%;
+
+            /* Grid */
+            --grid: 1fr;
+            --gride2: 1fr 1fr;
+            --gride3: 1fr 1fr 1fr;
+            --gride4: 1fr 1fr 1fr 1fr;
+
+            /* Flex (helpers - use in rules as needed) */
+            --card-min-width: 380px;
+            --avatar-size: 32px;
+            --icon-size: 20px;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --modal-max-width: 600px;
+            --scrollbar-width: 8px;
+            --scrollbar-thumb: #555;
+
+            /* Muted / helper colors for canvas */
+            --muted-1: #4A5568;
+            --muted-2: #A0AEC0;
+            --point-bg: rgba(20,20,20,0.85);
+            --point-text: #E0E0E0;
+            --decorative-ring: rgba(255,255,255,0.03);
+        }
+
+        body {
+            background-color: var(--color-bg);
+            font-family: var(--font-body);
+            color: var(--color-text-main);
+            margin: 0;
+            padding: var(--padding-main);
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            width: var(--width-container); /* ширина контейнера */
+            min-width: var(--min-width-container); /* минимальная ширина */
+            max-width: var(--max-width-container); /* максимальная ширина */
+            margin-left: auto;
+            margin-right: auto;
+            padding-block: var(--padding-main); /* отступы по вертикали */
+            padding-left: var(--padding-main); /* отступ слева */
+            padding-right: var(--padding-main); /* отступ справа */
+            box-sizing: border-box; /* учитываем отступы в ширину */
+            overflow: hidden; /* предотвращаем выход контента за границы */
+            font-family: var(--font-body); /* используем переменную шрифта */
+            position: relative; /* для абсолютного позиционирования внутри */
+            top: 0; /* убираем смещение вниз */
+            margin-top: var(--margin-top); /* отступ под шапкой */
+            align-self: flex-start; /* размещаем контейнер вверху */
+            justify-self: flex-start; /* размещаем контейнер влево */
+        }
+
+        /* --- Шапка --- */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--gap3);
+            margin-bottom: var(--margin-main);
+        }
+
+        .page-header h1 {
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+            margin: 0;
+            font-size: var(--size-text-h1);
+            font-weight: var(--weight-text-h1);
+            text-transform: var(--text-transform-uppercase, uppercase);
+            flex-shrink: 0;
+        }
+
+        .type-switcher {
+            display: flex;
+            background-color: var(--color-bg-card);
+            border: var(--border);
+            border-radius: var(--border-radius-element);
+            padding: var(--gap1);
+            width: fit-content;
+            box-shadow: var(--shadow-main);
+        }
+        .type-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-text-second);
+            padding: var(--padding-button);
+            border-radius: var(--border-button);
+            cursor: pointer;
+            font-size: var(--size-text-base);
+            font-weight: 500;
+            transition: all var(--transition-speed) var(--transition-ease);
+            white-space: nowrap;
+        }
+        .type-btn.active {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            font-weight: 700;
+            box-shadow: var(--shadow-button);
+        }
+
+        .page-switcher {
+            display: flex;
+            justify-content: center;
+            background-color: var(--color-bg-card);
+            border: var(--border);
+            border-radius: var(--border-radius-element);
+            padding: var(--gap1);
+            width: fit-content;
+            margin: 0 auto; /* Центрирование */
+            box-shadow: var(--shadow-main);
+        }
+        .switcher-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-text-second);
+            padding: 8px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .switcher-btn.active {
+            background: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+        }
+
+        /* --- Выбор даты --- */
+        .date-picker-container {
+            position: relative;
+        }
+        .period-switcher {
+            display: flex;
+            background-color: var(--color-bg-card);
+            border: var(--border);
+            border-radius: var(--border-radius-element);
+            padding: var(--gap1);
+            width: fit-content;
+            box-shadow: var(--shadow-main);
+        }
+        .period-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-text-second);
+            padding: 8px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .period-btn.active {
+            background: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+        }
+        .date-picker-input {
+            background-color: var(--color-bg-card);
+            border: var(--border);
+            border-radius: var(--border-radius-element);
+            padding: 12px 15px 12px 40px;
+            color: var(--color-text-main);
+            font-family: var(--font-body);
+            font-size: var(--size-text-base);
+            cursor: pointer;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            position: absolute;
+            display: none;
+        }
+        .date-picker-container::before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-second);
+        }
+
+        /* Стилизация календаря */
+        .flatpickr-calendar {
+            background: var(--color-bg) !important;
+            border-radius: var(--border-radius-element) !important;
+            border: var(--border) !important;
+            box-shadow: var(--shadow-main) !important;
+        }
+        .flatpickr-day, .flatpickr-weekday, .numInput, .cur-month, .flatpickr-monthDropdown-month {
+            color: var(--color-text-second) !important;
+        }
+        span.flatpickr-weekday {
+             color: var(--color-accent) !important;
+        }
+        .flatpickr-day:hover {
+            background: var(--color-bg-light) !important;
+        }
+        .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
+            background: var(--color-bg-card) !important;
+            border-color: var(--color-accent) !important;
+            color: var(--color-accent) !important;
+        }
+       .flatpickr-day.inRange {
+           background: var(--color-bg-light) !important;
+           border-color: transparent !important;
+           box-shadow: -5px 0 0 var(--color-bg-light), 5px 0 0 var(--color-bg-light) !important;
+       }
+        .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month {
+            color: var(--color-text-main) !important; 
+            fill: var(--color-text-main) !important; /
+        }
+        .flatpickr-months .flatpickr-prev-month:hover svg, .flatpickr-months .flatpickr-next-month:hover svg {
+            fill: var(--color-accent) !important;
+        }
+        .flatpickr-monthDropdown-month {
+            color: var(--color-accent) !important;
+        }
+        .flatpickr-monthDropdown-months {
+            background: var(--color-bg-card) !important;
+            color: var(--color-text-second) !important;
+        }
+
+
+        /* --- Карточка --- */
+        .card {
+            background: var(--color-bg-card);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-card);
+            padding: var(--padding-card);
+            color: var(--color-text-main);
+        }
+
+        /* --- Верхние блоки статистики --- */
+        .stats-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--margin-main);
+            margin-bottom: var(--margin-main);
+        }
+        .stat-card {
+            text-align: center;
+        }
+        .stat-card .value {
+            font-size: var(--size-stat-value);
+            font-weight: 700;
+            color: var(--color-accent);
+            font-family: var(--font-heading);
+            margin-bottom: 5px;
+        }
+        .stat-card .label {
+            font-size: 1.1rem;
+            color: var(--color-text-main);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* --- Основной контент --- */
+        .main-content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--margin-main);
+            margin-bottom: var(--margin-main);
+        }
+
+        .chart-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 400px;
+        }
+         .chart-card h3 {
+            font-family: var(--font-heading);
+            color: var(--color-text-second);
+            margin-bottom: var(--gap3);
+            font-size: var(--size-text-h3);
+            font-weight: var(--weight-text-h3);
+            text-transform: var(--text-transform-uppercase, uppercase);
+        }
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--gap2);
+            margin-bottom: var(--gap3);
+        }
+        .chart-header h3 {
+            margin: 0;
+        }
+        .prev-week, .next-week {
+            background: transparent;
+            border: none;
+            color: var(--color-text-second);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: var(--gap1);
+            transition: color var(--transition-speed) var(--transition-ease);
+        }
+        .prev-week:hover, .next-week:hover {
+            color: var(--color-accent);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        /* Make the canvas fill the chart container and be centered */
+        .statusChart {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+        .chart-legend {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .legend-item {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: translate(-50%, -50%);
+        }
+        .legend-item .label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .legend-item .value {
+            font-size: 0.8rem;
+            color: var(--color-text-second);
+        }
+        
+        .bar-chart-container {
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .performanceChart {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+
+        /* --- Таблицы --- */
+        .table-card {
+             overflow: hidden;
+        }
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .table-header h3 {
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-accent);
+        }
+        
+        .search-container {
+            position: relative;
+        }
+
+        .search-container .fa-search {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-second);
+        }
+
+        .search-input {
+            background-color: var(--color-bg);
+            border: var(--border);
+            border-radius: var(--border-radius-element);
+            padding: 10px 15px 10px 40px;
+            color: var(--color-text-main);
+            font-size: var(--size-text-base);
+            width: 250px;
+        }
+        
+        .table-wrapper {
+             overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-body);
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--color-bg-light);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        thead th {
+            font-weight: 800;
+            color: var(--color-accent);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        tbody tr:hover {
+            background-color: var(--color-bg-light);
+        }
+        tbody tr:nth-child(odd) {
+            background-color: var(--color-bg-card);
+            color: var(--color-text-second);
+        }
+        tbody tr:nth-child(even) {
+            background-color: var(--color-bg);
+            color: var(--color-text-second);
+        }
+
+        .top-tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--margin-main);
+            margin-bottom: var(--margin-main);
+        }
+        
+        /* --- Пагинация --- */
+        .pagination-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 1px solid var(--color-bg-light);
+            flex-wrap: wrap;
+            gap: var(--gap2);
+        }
+        .rows-per-page, .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .rows-per-page label {
+            font-size: 0.9rem;
+            color: var(--color-text-second);
+        }
+        .rows-per-page select {
+            background-color: var(--color-bg-light);
+            border: var(--border);
+            border-radius: var(--border-button);
+            color: var(--color-text-main);
+            padding: 5px;
+        }
+        .pagination-controls button {
+            background: var(--color-bg-light);
+            border: var(--border);
+            color: var(--color-text-main);
+            width: 35px;
+            height: 35px;
+            border-radius: var(--border-button);
+            cursor: pointer;
+            transition: background-color var(--transition-speed) var(--transition-ease);
+        }
+        .pagination-controls button:hover {
+            background-color: var(--color-accent);
+            color: var(--color-bg);
+        }
+        .pagination-controls button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        #page-info {
+            font-size: 0.9rem;
+            color: var(--color-text-second);
+        }
+
+        /* Управление видимостью страниц */
+        .stats-page {
+            display: none;
+        }
+        .stats-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Шапка с заголовком, выбором даты и переключателем -->
+        <header class="page-header">
+            <h1>Статистика</h1>
+            <div class="type-switcher">
+                <button class="type-btn active" data-type="holodka">Холодка</button>
+                <button class="type-btn" data-type="lichnaya">Личная</button>
+            </div>
+             <div class="page-switcher">
+                <button class="switcher-btn" data-page="probiv">Пробив</button>
+                <button class="switcher-btn active" data-page="obshaya">Общая</button>
+                <button class="switcher-btn" data-page="baza">База</button>
+            </div>
+            <div class="date-picker-container">
+                <div class="period-switcher">
+                    <button class="period-btn" data-period="today">Сегодня</button>
+                    <button class="period-btn active" data-period="week">Неделя</button>
+                    <button class="period-btn" data-period="period">Период</button>
+                </div>
+                <input type="text" id="date-picker" class="date-picker-input" placeholder="Выберите период">
+            </div>
+        </header>
+
+        <!-- Контент для каждой страницы -->
+        <main>
+            <!-- Общая статистика (активна по умолчанию) -->
+            <div id="obshaya-page" class="stats-page active">
+                <!-- Содержимое будет сгенерировано JS -->
+            </div>
+
+            <!-- Страница "Пробив" (скрыта) -->
+            <div id="probiv-page" class="stats-page">
+                 <!-- Содержимое будет сгенерировано JS -->
+            </div>
+
+            <!-- Страница "База" (скрыта) -->
+            <div id="baza-page" class="stats-page">
+                <!-- Содержимое будет сгенерировано JS -->
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/ru.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- ШАБЛОН СТРУКТУРЫ СТРАНИЦЫ ---
+            const pageTemplate = `
+                <section class="stats-summary-grid">
+                    <div class="card stat-card">
+                        <div class="label">Всего звонков</div>
+                        <div class="value" data-target="0">0</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="label">Звонков на 1 док</div>
+                        <div class="value" data-target="0">0</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="label">Взял док (всего)</div>
+                        <div class="value" data-target="0">0</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="label">Не дожал (всего)</div>
+                        <div class="value" data-target="0">0</div>
+                    </div>
+                </section>
+
+                <section class="main-content-grid">
+                    <div class="card chart-card">
+                        <h3>Статусы за период</h3>
+                        <div class="chart-container">
+                            <canvas class="statusChart"></canvas>
+                            <div class="chart-legend"></div>
+                        </div>
+                    </div>
+                     <div class="card chart-card">
+                        <div class="chart-header">
+                            <button class="prev-week"><i class="fas fa-chevron-left"></i></button>
+                            <h3>Производительность за неделю</h3>
+                            <button class="next-week"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="bar-chart-container">
+                            <canvas class="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="top-tables-grid">
+                    <div class="card table-card">
+                        <div class="table-header">
+                            <h3><i class="fas fa-trophy"></i> Топ 10 по звонкам</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead> <tr> <th>Оператор</th> <th>Звонки</th> <th>Взял док</th> <th>Эффективность</th> </tr> </thead>
+                                <tbody class="top-calls-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card table-card">
+                        <div class="table-header">
+                            <h3><i class="fas fa-chart-line"></i> Топ 10 по эффективности</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead> <tr> <th>Оператор</th> <th>Звонки</th> <th>Взял док</th> <th>Эффективность</th> </tr> </thead>
+                                <tbody class="top-efficiency-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card table-card">
+                    <div class="table-header">
+                        <h3><i class="fas fa-users"></i> Статистика по операторам</h3>
+                        <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="search" class="search-input" placeholder="Поиск по операторам...">
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead> <tr> <th>Оператор</th> <th>Всего звонков</th> <th>Взял док</th> <th>Не дожал</th> <th>Не дозвон</th> <th>Автоответчик</th> <th>Перезвон</th> </tr> </thead>
+                            <tbody class="all-operators-table"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-footer">
+                        <div class="rows-per-page">
+                            <label>Строк на странице:</label>
+                            <select class="rows-select"> <option value="10">10</option> <option value="15">15</option> <option value="30">30</option> </select>
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="prev-page"><i class="fas fa-chevron-left"></i></button>
+                            <span class="page-info"></span>
+                            <button class="next-page"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            // --- ГЕНЕРАЦИЯ ДАННЫХ ---
+            const generateRandomData = () => {
+                const operatorsData = [];
+                const names = ["Заяц", "Екси", "Бирча", "Шива", "Глобус", "Амон", "Сирена", "Манадаринка", "Клубничка", "Тата", "Троянец", "Стоник", "База", "Пумба", "Акаб", "Икона", "Буми", "Лола", "Блек", "Святоша", "Маня"];
+                
+                for(let i = 0; i < names.length; i++) {
+                    const totalCalls = Math.floor(Math.random() * 200) + 5;
+                    const docsTaken = Math.floor(Math.random() * (totalCalls / 4));
+                    if (totalCalls > 1) {
+                         operatorsData.push({
+                            name: names[i],
+                            totalCalls,
+                            docsTaken,
+                            efficiency: totalCalls > 0 ? ((docsTaken / totalCalls) * 100).toFixed(1) : 0,
+                            notClosed: Math.floor(Math.random() * (totalCalls / 5)),
+                            noAnswer: Math.floor(Math.random() * (totalCalls / 3)),
+                            autoResponder: Math.floor(Math.random() * (totalCalls / 4)),
+                            callback: Math.floor(Math.random() * 20)
+                        });
+                    }
+                }
+                
+                const totalCallsSum = operatorsData.reduce((sum, op) => sum + op.totalCalls, 0);
+                const docsTakenSum = operatorsData.reduce((sum, op) => sum + op.docsTaken, 0);
+
+                return {
+                    summary: {
+                        totalCalls: totalCallsSum,
+                        callsPerDoc: docsTakenSum > 0 ? (totalCallsSum / docsTakenSum).toFixed(1) : 0,
+                        docsTaken: docsTakenSum,
+                        notClosed: operatorsData.reduce((sum, op) => sum + op.notClosed, 0)
+                    },
+                    doughnut: {
+                        labels: ['не дозвон', 'автоответчик', 'не дожал', 'взял док', 'другой человек', 'перезвон'],
+                        values: [
+                            Math.floor(Math.random() * 100), 
+                            Math.floor(Math.random() * 100), 
+                            Math.floor(Math.random() * 100), 
+                            Math.floor(Math.random() * 100), 
+                            Math.floor(Math.random() * 100), 
+                            Math.floor(Math.random() * 100)
+                        ],
+                    },
+                    performance: {
+                        labels: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+                        values: Array.from({length: 6}, () => Math.floor(Math.random() * 50))
+                    },
+                    operators: operatorsData
+                };
+            };
+            
+            const dataSets = {
+                obshaya: {
+                    holodka: generateRandomData(),
+                    lichnaya: generateRandomData()
+                },
+                probiv: {
+                    holodka: generateRandomData(),
+                    lichnaya: generateRandomData()
+                },
+                baza: {
+                    holodka: generateRandomData(),
+                    lichnaya: generateRandomData()
+                }
+            };
+            
+            let chartInstances = {}; // Хранение экземпляров диаграмм
+
+            // --- ФУНКЦИИ РЕНДЕРИНГА ---
+            const animateCounters = (container, summaryData) => {
+                const counters = container.querySelectorAll('.stat-card .value');
+                const targets = [summaryData.totalCalls, summaryData.callsPerDoc, summaryData.docsTaken, summaryData.notClosed];
+                
+                counters.forEach((counter, index) => {
+                    const target = targets[index];
+                    counter.setAttribute('data-target', target);
+                    let count = 0;
+                    const speed = 200;
+                    const inc = Math.ceil(target / speed);
+
+                    const updateCount = () => {
+                        if (count < target) {
+                            count = Math.min(count + inc, target);
+                            counter.innerText = Math.floor(count);
+                            setTimeout(updateCount, 1);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            const renderDoughnutChart = (container, chartData) => {
+                const chartId = `doughnut_${container.id}`;
+                // destroy previous instance if exists
+                if (chartInstances[chartId] && typeof chartInstances[chartId].destroy === 'function') {
+                    chartInstances[chartId].destroy();
+                }
+
+                const canvasEl = container.querySelector('.statusChart');
+                const legendContainer = container.querySelector('.chart-legend');
+                if (!canvasEl) return; // protection
+
+                // prepare data in {label, value, color} shape
+                const getThemeVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+                const palette = [
+                    getThemeVar('--color-accent', '#ffd700'),
+                    '#ff6384',
+                    '#ff9f40',
+                    '#9966ff',
+                    getThemeVar('--color-success', '#4bc0c0'),
+                    '#36a2eb',
+                    '#5AE37D',
+                    getThemeVar('--color-danger', '#E53E3E'),
+                    '#718096'
+                ];
+                const labelColorMap = {
+                    'автоответчик': getThemeVar('--color-success', '#4bc0c0'),
+                    'не дозвон': '#ff9f40',
+                    'не дожал': getThemeVar('--color-danger', '#E53E3E'),
+                    'взял док': getThemeVar('--color-accent', '#ffd700'),
+                    'другой человек': '#9966ff',
+                    'не существует': '#FFB800',
+                    '3 лица': '#718096'
+                };
+
+                const chartDataArr = chartData.labels.map((lbl, i) => ({
+                    label: lbl,
+                    value: chartData.values[i] || 0,
+                    color: labelColorMap[lbl.toLowerCase()] || palette[i % palette.length]
+                })).filter(item => item.value > 0);
+
+                const ctx = canvasEl.getContext('2d');
+                let animationFrameId = null;
+                let animationProgress = 0;
+                let hoveredSlice = -1;
+                let labelPositions = [];
+                let layoutCalculated = false;
+
+                const totalValue = chartDataArr.reduce((s, it) => s + it.value, 0);
+                // clear legend area
+                if (legendContainer) legendContainer.innerHTML = '';
+
+                const setupCanvas = () => {
+                    const dpr = window.devicePixelRatio || 1;
+                    const rect = canvasEl.getBoundingClientRect();
+                    // handle zero-size
+                    const w = rect.width || 300, h = rect.height || 300;
+                    canvasEl.width = Math.round(w * dpr);
+                    canvasEl.height = Math.round(h * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    layoutCalculated = false;
+                    animationProgress = 0;
+                };
+
+                const drawDecorativeRings = (cx, cy, radius) => {
+                    ctx.save();
+                    // outer dotted guide ring
+                    ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([4, 8]);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius + 60, 0, 2 * Math.PI);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // inner subtle dotted ring (visual hole)
+                    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+                    ctx.lineWidth = 1.2;
+                    ctx.setLineDash([2, 6]);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, Math.max(8, radius - 6), 0, 2 * Math.PI);
+                    ctx.stroke();
+                    ctx.restore();
+                };
+
+                const calculateLabelLayout = () => {
+                    const rect = canvasEl.getBoundingClientRect();
+                    const width = rect.width, height = rect.height;
+                    const cx = width / 2, cy = height / 2;
+                    const labelRadius = Math.min(width, height) * 0.35;
+                    const labelBoxWidth = 110, labelBoxHeight = 40;
+                    const labels = [];
+                    let startAngle = -Math.PI / 2;
+                    chartDataArr.forEach((item, i) => {
+                        const sliceAngle = (item.value / totalValue) * 2 * Math.PI;
+                        const midAngle = startAngle + sliceAngle / 2;
+                        labels.push({ x: cx + Math.cos(midAngle) * labelRadius, y: cy + Math.sin(midAngle) * labelRadius, width: labelBoxWidth, height: labelBoxHeight, data: item, index: i });
+                        startAngle += sliceAngle;
+                    });
+                    // simple relaxation to avoid label overlaps
+                    for (let iter = 0; iter < 150; iter++) {
+                        for (let i = 0; i < labels.length; i++) {
+                            for (let j = i + 1; j < labels.length; j++) {
+                                const a = labels[i], b = labels[j];
+                                const dx = a.x - b.x, dy = a.y - b.y;
+                                const minHDist = (a.width + b.width) / 2, minVDist = (a.height + b.height) / 2;
+                                if (Math.abs(dx) < minHDist && Math.abs(dy) < minVDist) {
+                                    const overlapX = (minHDist - Math.abs(dx)) * Math.sign(dx || 1);
+                                    const overlapY = (minVDist - Math.abs(dy)) * Math.sign(dy || 1);
+                                    a.x += overlapX / 2; a.y += overlapY / 2;
+                                    b.x -= overlapX / 2; b.y -= overlapY / 2;
+                                }
+                            }
+                        }
+                    }
+                    return labels;
+                };
+
+                const drawLabels = (cx, cy) => {
+                    let startAngle = -Math.PI / 2;
+                    const baseRadius = Math.min(canvasEl.getBoundingClientRect().width, canvasEl.getBoundingClientRect().height) * 0.18;
+                    labelPositions.forEach((pos, i) => {
+                        const { x, y, data, index } = pos;
+                        const isRightSide = x > cx;
+                        const sliceAngle = (data.value / totalValue) * (2 * Math.PI);
+                        const midAngle = startAngle + sliceAngle / 2;
+                        const segmentOuterRadius = baseRadius + 20 + Math.sin(i * 1.5) * 15;
+                        const lineStartX = cx + Math.cos(midAngle) * (segmentOuterRadius + 2), lineStartY = cy + Math.sin(midAngle) * (segmentOuterRadius + 2);
+                        ctx.beginPath(); ctx.moveTo(lineStartX, lineStartY);
+                        ctx.quadraticCurveTo(x, lineStartY, x, y);
+                        ctx.strokeStyle = getThemeVar('--muted-1', '#4A5568'); ctx.lineWidth = 1.5;
+                        ctx.globalAlpha = (hoveredSlice === -1 || hoveredSlice === index) ? 0.8 : 0.2;
+                        ctx.stroke();
+                        ctx.globalAlpha = (hoveredSlice === -1 || hoveredSlice === index) ? 1 : 0.4;
+                        ctx.textAlign = isRightSide ? 'left' : 'right'; ctx.textBaseline = 'middle';
+                        const textX = x + (isRightSide ? 10 : -10);
+                        const fontBase = baseRadius * 0.24;
+                        ctx.font = `500 ${Math.max(10, fontBase)}px Inter`;
+                        ctx.fillStyle = data.color;
+                        ctx.fillText(data.label, textX, y - 12);
+                        const percentage = ((data.value / totalValue) * 100).toFixed(1);
+                        ctx.font = `300 ${Math.max(9, baseRadius * 0.20)}px Inter`;
+                        ctx.fillStyle = getThemeVar('--muted-2', '#A0AEC0');
+                        ctx.fillText(`${data.value} (${percentage}%)`, textX, y + 16);
+                        startAngle += sliceAngle;
+                    });
+                    ctx.globalAlpha = 1;
+                };
+
+                const draw = () => {
+                    const rect = canvasEl.getBoundingClientRect();
+                    ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+                    const width = rect.width, height = rect.height;
+                    const cx = width / 2, cy = height / 2;
+                    if (totalValue === 0) return;
+                    const baseRadius = Math.min(width, height) * 0.18;
+                    const segmentThickness = baseRadius * 0.35;
+
+                    if (animationProgress >= 1 && !layoutCalculated) { labelPositions = calculateLabelLayout(); layoutCalculated = true; }
+                    drawDecorativeRings(cx, cy, baseRadius);
+                    let startAngle = -Math.PI / 2;
+                    // draw segments with small gaps and slight outer highlight
+                    const gapAngle = 0.02; // radians gap between segments
+                    chartDataArr.forEach((item, i) => {
+                        const rawSliceAngle = (item.value / totalValue) * (2 * Math.PI);
+                        const sliceAngle = Math.max(0, rawSliceAngle - gapAngle);
+                        const halfGap = (rawSliceAngle - sliceAngle) / 2;
+                        const segStart = startAngle + halfGap * animationProgress;
+                        const segEnd = segStart + sliceAngle * animationProgress;
+
+                        const segmentOuterRadius = baseRadius + 22 + Math.sin(i * 1.5) * 12;
+                        const segmentInnerRadius = segmentOuterRadius - segmentThickness;
+                        const currentOuterRadius = segmentOuterRadius * (hoveredSlice === i ? 1.06 : 1);
+                        const currentInnerRadius = segmentInnerRadius * (hoveredSlice === i ? 0.94 : 1);
+
+                        // shadow/soft bevel
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, currentOuterRadius, segStart, segEnd);
+                        ctx.arc(cx, cy, currentInnerRadius, segEnd, segStart, true);
+                        ctx.closePath();
+                        ctx.fillStyle = item.color;
+                        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                        ctx.shadowBlur = 12;
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+
+                        // thin outer highlight stroke to emulate rounded edge
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, currentOuterRadius - (segmentThickness * 0.06), segStart, segEnd);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        ctx.restore();
+
+                        startAngle += rawSliceAngle * animationProgress;
+                    });
+                    ctx.globalAlpha = 1;
+                    if (layoutCalculated) drawLabels(cx, cy);
+                };
+
+                const animate = () => {
+                    if (animationProgress < 1) animationProgress = Math.min(1, animationProgress + 0.035);
+                    draw();
+                    animationFrameId = requestAnimationFrame(animate);
+                };
+
+                const handleMouseMove = (e) => {
+                    const rect = canvasEl.getBoundingClientRect();
+                    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                    const dx = x - rect.width / 2, dy = y - rect.height / 2;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    let angle = Math.atan2(dy, dx);
+                    if (angle < -Math.PI / 2) angle += 2 * Math.PI;
+                    let startAngle = -Math.PI / 2, found = -1;
+                    const baseRadius = Math.min(rect.width, rect.height) * 0.18;
+                    const segmentThickness = baseRadius * 0.35;
+                    for (let i = 0; i < chartDataArr.length; i++) {
+                        const segmentOuterRadius = baseRadius + 20 + Math.sin(i * 1.5) * 15;
+                        const segmentInnerRadius = segmentOuterRadius - segmentThickness;
+                        const sliceAngle = (chartDataArr[i].value / totalValue) * 2 * Math.PI;
+                        const endAngle = startAngle + sliceAngle;
+                        if (distance >= segmentInnerRadius && distance <= segmentOuterRadius && angle >= startAngle && angle <= endAngle) {
+                            found = i; break;
+                        }
+                        startAngle = endAngle;
+                    }
+                    hoveredSlice = found;
+                };
+
+                setupCanvas();
+                animate();
+                canvasEl.addEventListener('mousemove', handleMouseMove);
+                window.addEventListener('resize', setupCanvas);
+
+                chartInstances[chartId] = {
+                    destroy() {
+                        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                        window.removeEventListener('resize', setupCanvas);
+                        canvasEl.removeEventListener('mousemove', handleMouseMove);
+                    }
+                };
+            };
+            
+            const renderBarChart = (container, chartData, week) => {
+                const chartId = `bar_${container.id}`;
+                if (chartInstances[chartId] && typeof chartInstances[chartId].destroy === 'function') {
+                    chartInstances[chartId].destroy();
+                }
+
+                const canvasEl = container.querySelector('.performanceChart');
+                if (!canvasEl) return;
+                const ctx = canvasEl.getContext('2d');
+
+                // Update header
+                const h3 = container.querySelector('.chart-header h3');
+                if (h3) h3.textContent = `Производительность за неделю (${week.string})`;
+
+                // Add event listeners for week navigation
+                const prevBtn = container.querySelector('.prev-week');
+                const nextBtn = container.querySelector('.next-week');
+                if (prevBtn) {
+                    prevBtn.onclick = () => {
+                        currentWeekOffset--;
+                        const activePage = document.querySelector('.switcher-btn.active').dataset.page;
+                        renderPage(activePage);
+                    };
+                }
+                if (nextBtn) {
+                    nextBtn.onclick = () => {
+                        currentWeekOffset++;
+                        const activePage = document.querySelector('.switcher-btn.active').dataset.page;
+                        renderPage(activePage);
+                    };
+                }
+
+                // ensure canvas fills its container (CSS rule below also helps)
+                let animationFrameId = null;
+                let progress = 0;
+
+                const hexToRgba = (hex, alpha = 1) => {
+                    if (!hex) return `rgba(0,0,0,${alpha})`;
+                    const h = hex.replace('#', '');  
+                    const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+                    const bigint = parseInt(full, 16);
+                    const r = (bigint >> 16) & 255;
+                    const g = (bigint >> 8) & 255;
+                    const b = bigint & 255;
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                };
+
+                const setupCanvas = () => {
+                    const dpr = window.devicePixelRatio || 1;
+                    const rect = canvasEl.getBoundingClientRect();
+                    const w = rect.width || 400;
+                    const h = rect.height || 300;
+                    canvasEl.width = Math.round(w * dpr);
+                    canvasEl.height = Math.round(h * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                };
+
+                const draw = () => {
+                    const rect = canvasEl.getBoundingClientRect();
+                    const width = rect.width, height = rect.height;
+                    ctx.clearRect(0, 0, width, height);
+
+                    const padding = { top: 40, right: 20, bottom: 40, left: 20 };
+                    const successfulCallsData = chartData.values.slice(0, 6) || []; // Take only 6 days
+                    const labels = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+                    const maxVal = Math.max(...successfulCallsData, 1);
+
+                    const getPoints = (values, maxV) => values.map((val, i) => ({
+                        x: padding.left + (i / (values.length - 1 || 1)) * (width - padding.left - padding.right),
+                        y: (height - padding.bottom) - (val / maxV) * (height - padding.top - padding.bottom)
+                    }));
+
+                    const points = getPoints(successfulCallsData, maxVal);
+
+                    // colors (from CSS variables if available)
+                        const getThemeVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+                        const successColor = getThemeVar('--color-accent', '#ffd700');
+                        const fillGrad = ctx.createLinearGradient(0, 0, 0, height);
+                        fillGrad.addColorStop(0, hexToRgba(successColor, 0.5));
+                        fillGrad.addColorStop(1, hexToRgba(successColor, 0));
+
+                    const createPath = (pts, curProgress) => {
+                        const p = new Path2D();
+                        const visibleCount = Math.max(1, Math.ceil(pts.length * curProgress));
+                        const visiblePoints = pts.slice(0, visibleCount);
+                        p.moveTo(visiblePoints[0].x, visiblePoints[0].y);
+                        for (let i = 1; i < visiblePoints.length; i++) p.lineTo(visiblePoints[i].x, visiblePoints[i].y);
+                        return p;
+                    };
+
+                    const drawArea = (pts, grad, curProgress) => {
+                        if (!pts.length) return;
+                        const path = createPath(pts, curProgress);
+                        const lastIndex = Math.min(pts.length - 1, Math.floor(pts.length * curProgress));
+                        const lastPoint = pts[lastIndex];
+                        path.lineTo(lastPoint.x, height - padding.bottom);
+                        path.lineTo(padding.left, height - padding.bottom);
+                        path.closePath();
+                        ctx.fillStyle = grad;
+                        ctx.fill(path);
+                    };
+
+                    const drawLine = (pts, color, curProgress) => {
+                        if (!pts.length) return;
+                        const path = createPath(pts, curProgress);
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = 3;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+                        ctx.stroke(path);
+                    };
+
+                    const drawPointsAndLabels = (pts, values, color, position, curProgress) => {
+                        if (!pts.length) return;
+                        ctx.font = '500 13px Inter';
+                        const yOffset = position === 'above' ? -18 : 30;
+                        for (let i = 0; i < pts.length; i++) {
+                            const point = pts[i];
+                            const pointProg = Math.max(0, (curProgress - (i / pts.length)) * (pts.length / 2));
+                            if (pointProg <= 0) continue;
+                            ctx.globalAlpha = Math.min(1, pointProg);
+                            ctx.beginPath();
+                            ctx.arc(point.x, point.y, 6, 0, 2 * Math.PI);
+                            ctx.fillStyle = color;
+                            ctx.fill();
+                            ctx.strokeStyle = '#1E1E1E';
+                            ctx.lineWidth = 2.5;
+                            ctx.stroke();
+
+                            const text = values[i].toString();
+                            const textWidth = ctx.measureText(text).width;
+                            ctx.fillStyle = 'rgba(20,20,20,0.85)';
+                            ctx.fillRect(point.x - textWidth / 2 - 8, point.y + yOffset - 12, textWidth + 16, 24);
+                            ctx.fillStyle = '#E0E0E0';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(text, point.x, point.y + yOffset);
+                        }
+                        ctx.globalAlpha = 1;
+                    };
+
+                    const drawXAxis = (labelsArr) => {
+                        ctx.font = '500 14px Inter';
+                        ctx.fillStyle = 'rgba(138,138,138,0.85)';
+                        ctx.textAlign = 'center';
+                        for (let i = 0; i < labelsArr.length; i++) {
+                            const x = padding.left + (i / (labelsArr.length - 1 || 1)) * (width - padding.left - padding.right);
+                            ctx.fillText(labelsArr[i], x, height - 15);
+                        }
+                    };
+
+                    drawArea(points, fillGrad, progress);
+                    drawLine(points, successColor, progress);
+                    drawPointsAndLabels(points, successfulCallsData, successColor, 'above', progress);
+                    drawXAxis(labels);
+                };
+
+                const animate = () => {
+                    if (progress < 1) progress = Math.min(1, progress + 0.02);
+                    draw();
+                    animationFrameId = requestAnimationFrame(animate);
+                };
+
+                const startAnimation = () => {
+                    progress = 0;
+                    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                    setupCanvas();
+                    animate();
+                };
+
+                startAnimation();
+                window.addEventListener('resize', startAnimation);
+
+                chartInstances[chartId] = {
+                    destroy() {
+                        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                        window.removeEventListener('resize', startAnimation);
+                    }
+                };
+            };            const renderTopTables = (container, operatorsData) => {
+                 const sortedByCalls = [...operatorsData].sort((a, b) => b.totalCalls - a.totalCalls).slice(0, 10);
+                 container.querySelector('.top-calls-table').innerHTML = sortedByCalls.map(op => `<tr><td>${op.name}</td><td>${op.totalCalls}</td><td>${op.docsTaken}</td><td>${op.efficiency}%</td></tr>`).join('');
+
+                 const sortedByEfficiency = [...operatorsData].sort((a, b) => b.efficiency - a.efficiency).slice(0, 10);
+                 container.querySelector('.top-efficiency-table').innerHTML = sortedByEfficiency.map(op => `<tr><td>${op.name}</td><td>${op.totalCalls}</td><td>${op.docsTaken}</td><td>${op.efficiency}%</td></tr>`).join('');
+            };
+
+            const setupPagination = (container, operatorsData) => {
+                let currentPage = 1, rowsPerPage = 10, filteredData = [...operatorsData];
+                const tbody = container.querySelector('.all-operators-table');
+                
+                const displayTable = () => {
+                    const start = (currentPage - 1) * rowsPerPage;
+                    const paginatedItems = filteredData.slice(start, start + rowsPerPage);
+                    tbody.innerHTML = paginatedItems.map(op => `<tr><td>${op.name}</td><td>${op.totalCalls}</td><td>${op.docsTaken}</td><td>${op.notClosed}</td><td>${op.noAnswer}</td><td>${op.autoResponder}</td><td>${op.callback}</td></tr>`).join('');
+                    
+                    const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+                    container.querySelector('.page-info').textContent = totalPages > 0 ? `Страница ${currentPage} из ${totalPages}` : 'Нет данных';
+                    container.querySelector('.prev-page').disabled = currentPage === 1;
+                    container.querySelector('.next-page').disabled = currentPage === totalPages || totalPages === 0;
+                };
+
+                container.querySelector('.search-input').addEventListener('input', (e) => {
+                    filteredData = operatorsData.filter(op => op.name.toLowerCase().includes(e.target.value.toLowerCase()));
+                    currentPage = 1;
+                    displayTable();
+                });
+                container.querySelector('.rows-select').addEventListener('change', (e) => {
+                    rowsPerPage = parseInt(e.target.value);
+                    currentPage = 1;
+                    displayTable();
+                });
+                container.querySelector('.prev-page').addEventListener('click', () => { if (currentPage > 1) { currentPage--; displayTable(); } });
+                container.querySelector('.next-page').addEventListener('click', () => { if (currentPage < Math.ceil(filteredData.length / rowsPerPage)) { currentPage++; displayTable(); } });
+
+                displayTable();
+            };
+            
+            // --- ГЛАВНАЯ ФУНКЦИЯ РЕНДЕРИНГА СТРАНИЦЫ ---
+            const renderPage = (pageId, type = selectedType) => {
+                const container = document.getElementById(`${pageId}-page`);
+                
+                // Always re-insert the template to ensure a clean state
+                container.innerHTML = pageTemplate;
+                
+                const data = dataSets[pageId][type];
+                const week = getCurrentWeek(currentWeekOffset);
+                animateCounters(container, data.summary);
+                renderDoughnutChart(container, data.doughnut);
+                renderBarChart(container, data.performance, week);
+                renderTopTables(container, data.operators);
+                setupPagination(container, data.operators);
+            };
+
+            // --- ИНИЦИАЛИЗАЦИЯ ---
+            let flatpickrInstance = flatpickr("#date-picker", { mode: "range", dateFormat: "d.m.Y", locale: "ru", defaultDate: [new Date(), new Date()] });
+            
+            const periodButtons = document.querySelectorAll('.period-btn');
+            let selectedPeriod = 'today';
+            let selectedType = 'holodka';
+            let currentWeekOffset = 0;
+            
+            const getCurrentWeek = (offset = 0) => {
+                const today = new Date();
+                const monday = new Date(today);
+                monday.setDate(today.getDate() - today.getDay() + 1 + offset * 7);
+                const saturday = new Date(monday);
+                saturday.setDate(monday.getDate() + 5);
+                const formatDate = (d) => `${d.getDate().toString().padStart(2, '0')}.${(d.getMonth() + 1).toString().padStart(2, '0')}`;
+                return {
+                    start: monday,
+                    end: saturday,
+                    string: `${formatDate(monday)} - ${formatDate(saturday)}`
+                };
+            };
+            
+            const setPeriod = (period) => {
+                selectedPeriod = period;
+                periodButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.period === period));
+                const datePicker = document.getElementById('date-picker');
+                if (period === 'period') {
+                    datePicker.style.display = 'block';
+                    flatpickrInstance.open();
+                } else {
+                    datePicker.style.display = 'none';
+                    const today = new Date();
+                    if (period === 'today') {
+                        flatpickrInstance.setDate([today, today]);
+                    } else if (period === 'week') {
+                        const monday = new Date(today);
+                        monday.setDate(today.getDate() - today.getDay() + 1);
+                        const sunday = new Date(monday);
+                        sunday.setDate(monday.getDate() + 6);
+                        flatpickrInstance.setDate([monday, sunday]);
+                    }
+                }
+            };
+            
+            periodButtons.forEach(btn => {
+                btn.addEventListener('click', () => setPeriod(btn.dataset.period));
+            });
+            
+            setPeriod('week'); // По умолчанию Неделя
+            
+            document.querySelectorAll('.switcher-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const pageId = btn.dataset.page;
+                    document.querySelectorAll('.switcher-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.querySelectorAll('.stats-page').forEach(page => {
+                        page.classList.toggle('active', page.id === `${pageId}-page`);
+                    });
+                    renderPage(pageId);
+                });
+            });
+
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedType = btn.dataset.type;
+                    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const activePage = document.querySelector('.switcher-btn.active').dataset.page;
+                    renderPage(activePage);
+                });
+            });
+
+            renderPage('obshaya'); // Рендеринг начальной страницы
+
+        });
+    </script>
+
+</body>
+</html>
+

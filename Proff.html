@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARHITEKTOR CRM - Профиль</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Oswald:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Oswald:wght@400;600;700;800&display=swap');
+
+        :root {
+            --font-body: 'Inter', sans-serif; /* Шрифт для основного текста */
+            --font-heading: 'Oswald', sans-serif; /* Шрифт для заголовков */
+
+            /* CSS-переменные для тёмной темы (по умолчанию) */
+            --color-bg: #1a1a1a; /* Фон страницы */
+            --color-bg-card: #1e1e1eff; /* Фон карточек, окон */
+            --color-text-main: #ffffffde; /* Основной цвет текста */
+            --color-text-second: #8a8a8ad9; /* Подсветленный цвет текста */
+            --color-accent: #ffd700; /* Основной акцентный цвет (золотой) */
+            --shadow-main: 0 12px 12px rgb(0 0 0 / 40%); /* тень для окон */
+            --border: 1px solid #333333; /* обводка для окон */
+            --border-card: 20px; /* скругления */
+            --border-input: 15px; /* скругления для полей ввода */
+            --border-button: 12px; /* скругления для нижней панели */
+
+            --Card-padding: 25px; /* отступы внутри карточек и окон */
+            --margin-card: 30px; /* отступы между карточками и окнами */
+            --size-text-h1: 1.5rem; /* размер шрифта заголовка h1 */
+            --weight-text-h1: 600; /* толщина шрифта заголовка h1 */
+            --size-text-h2: 1.2rem; /* размер шрифта заголовка h2 */
+            --weight-text-h2: 500; /* толщина шрифта заголовка h2 */
+        }
+
+        /* Автоматическое переключение на светлую тему */
+        @media (prefers-color-scheme: light) {
+            :root {
+                --color-bg: #fff; /* Фон страницы */
+                --color-bg-card: #f9f9f9; /* Фон карточек, окон */
+                --color-text-main: #213547; /* Основной цвет текста */
+                --color-text-second: #5e5e5e; /* Подсветленный цвет текста */
+                --color-main: #8c6e63; /* Кофейный цвет для светлой темы */
+                --shadow-main: 0 6px 18px #0000001a; /* тень для окон */
+                --border: 1px solid #00000014; /* обводка для окон */
+            }
+        }
+
+        body {
+            background-color: var(--color-bg);
+            font-family: var(--font-body);
+            color: var(--color-text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            width: 70vw; /* ширина контейнера */
+            min-width: 840px; /* минимальная ширина */
+            max-width: 1400px; /* максимальная ширина */
+            margin-left: auto;
+            margin-right: auto;
+            padding-block: 50px; /* отступы по вертикали */
+            padding-left: 40px; /* отступ слева */
+            padding-right: 40px; /* отступ справа */
+            box-sizing: border-box; /* учитываем отступы в ширину */
+            overflow: hidden; /* предотвращаем выход контента за границы */
+            font-family: var(--font-body); /* используем переменную шрифта */
+            position: relative; /* для абсолютного позиционирования внутри */
+            top: 0; /* убираем смещение вниз */
+            margin-top: min(80px); /* отступ под шапкой (50px шапка + 20px зазор) */
+            align-self: flex-start; /* размещаем контейнер вверху */
+            justify-self: flex-start; /* размещаем контейнер влево */
+        }
+
+        .card {
+            background: var(--color-bg-card); /* фон карточки */
+            border: var(--border); /* обводка карточки */
+            border-radius: var(--border-card); /* скругления */
+            box-shadow: var(--shadow-main); /* тень */
+            padding: var(--Card-padding); /* отступы внутри */
+            color: var(--color-text-main); /* цвет текста */
+            margin-bottom: var(--margin-card); /* отступ снизу между карточками */
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--color-text-main);
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        /* Стили для профиля */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .avatar-container {
+            position: relative;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--color-bg);
+            border: 3px solid var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--color-accent);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .avatar-buttons {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            display: flex;
+            gap: 5px;
+        }
+
+        .avatar-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: var(--color-accent);
+            color: #1a1a1a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 2rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .user-login {
+            font-size: 1.1rem;
+            color: var(--color-text-second);
+            margin-bottom: 5px;
+        }
+
+        .user-role {
+            font-size: 1rem;
+            color: var(--color-text-main);
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-second);
+        }
+
+        /* Стили для кнопок */
+        .btn {
+            background: #2a2a2a;
+            border: 1px solid #3c3c3c;
+            color: var(--color-text-main);
+            padding: 12px 20px;
+            border-radius: var(--border-button);
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: #3c3c3c;
+        }
+
+        .btn.btn-primary {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .btn.btn-primary:hover {
+            background: #e6c300;
+            border-color: #e6c300;
+        }
+
+        .btn.btn-danger {
+            background: transparent;
+            border: 1px solid #e53935;
+            color: #e53935;
+        }
+
+        .btn.btn-danger:hover {
+            background: rgba(229, 57, 53, 0.1);
+        }
+
+        /* Стили для иконок без фона */
+        .btn.icon-only {
+            background: none;
+            border: none;
+            padding: 0;
+            width: auto;
+            height: auto;
+            color: var(--color-text-second);
+            font-size: 1rem;
+        }
+
+        .btn.icon-only:hover {
+            background: none;
+            color: var(--color-accent);
+        }
+
+        /* Стили для полей ввода */
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--color-bg);
+            border: 1px solid #333;
+            border-radius: var(--border-input);
+            color: var(--color-text-main);
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15);
+        }
+
+        .input-field[readonly] {
+            border: none;
+            background: var(--color-bg);
+        }
+
+        .input-group label {
+            color: var(--color-text-second);
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Стили для модальных окон */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--color-bg-card);
+            border: var(--border);
+            border-radius: var(--border-card);
+            box-shadow: var(--shadow-main);
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.visible .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: var(--color-accent);
+            font-size: 1.5rem;
+        }
+
+        .modal-section {
+            margin-bottom: 20px;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-full-width {
+            grid-column: 1 / -1;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--color-text-second);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-modal:hover {
+            color: var(--color-text-main);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--color-text-second);
+            color: var(--color-text-second);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(138, 138, 138, 0.1);
+        }
+
+        /* Стили для списков */
+        .list-item {
+            background: var(--color-bg);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .list-item:hover {
+            background: #2a2a2a;
+        }
+
+        .list-item h4 {
+            margin: 0 0 5px 0;
+            color: var(--color-accent);
+        }
+
+        .list-item p {
+            margin: 0;
+            color: var(--color-text-second);
+            font-size: 0.9rem;
+        }
+
+        /* Стили для блокнотов и спичи */
+        .notebook {
+            width: 100%;
+            min-height: 250px;
+            border-radius: var(--border-input);
+            background: var(--color-bg);
+            color: var(--color-text-main);
+            padding: 15px;
+            border: 1px solid #333;
+            resize: vertical;
+            box-sizing: border-box;
+            font-size: 1rem;
+            font-family: var(--font-body);
+        }
+
+        .speech-item {
+            background: var(--color-bg);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .speech-item h4 {
+            margin: 0 0 10px 0;
+            color: var(--color-accent);
+        }
+
+        .speech-content {
+            color: var(--color-text-main);
+        }
+
+        /* Grid для карточек */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--margin-card);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Карточка профиля -->
+        <div class="card profile-card">
+            <div class="avatar-container">
+                <div class="avatar" id="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="avatar-buttons">
+                    <button class="avatar-btn" id="upload-avatar"><i class="fas fa-upload"></i></button>
+                    <button class="avatar-btn" id="delete-avatar"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-name" id="user-name">Иван Иванов</div>
+                <div class="user-login" id="user-login">ivanov.i</div>
+                <div class="user-role" id="user-role">Менеджер</div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="calls-count">150</div>
+                        <div class="stat-label">Трубок</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="efficiency">85%</div>
+                        <div class="stat-label">Эффективность</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Первая пара карточек -->
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Назначенные перезвоны</h3>
+                <div id="callbacks-list">
+                    <div class="list-item" data-id="1">
+                        <h4>Петр Петров</h4>
+                        <p>Дата: 25.09.2025, 14:00 | Телефон: +7 (999) 123-45-67</p>
+                    </div>
+                    <div class="list-item" data-id="2">
+                        <h4>Анна Сидорова</h4>
+                        <p>Дата: 26.09.2025, 10:30 | Телефон: +7 (999) 987-65-43</p>
+                    </div>
+                    <div class="list-item" data-id="3">
+                        <h4>Иван Иванов</h4>
+                        <p>Дата: 27.09.2025, 16:00 | Телефон: +7 (999) 111-22-33</p>
+                    </div>
+                    <div class="list-item" data-id="4">
+                        <h4>Мария Кузнецова</h4>
+                        <p>Дата: 28.09.2025, 12:15 | Телефон: +7 (999) 444-55-66</p>
+                    </div>
+                    <div class="list-item" data-id="5">
+                        <h4>Алексей Смирнов</h4>
+                        <p>Дата: 29.09.2025, 09:45 | Телефон: +7 (999) 777-88-99</p>
+                    </div>
+                    <div class="list-item" data-id="6">
+                        <h4>Ольга Попова</h4>
+                        <p>Дата: 30.09.2025, 14:30 | Телефон: +7 (999) 000-11-22</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Переданные контакты</h3>
+                <div id="transfers-list">
+                    <div class="list-item" data-id="1">
+                        <h4>Сергей Сергеев</h4>
+                        <p>Передано: 20.09.2025, 16:45 | От: Алексей Алексеев | Телефон: +7 (999) 555-12-34</p>
+                    </div>
+                    <div class="list-item" data-id="2">
+                        <h4>Мария Мариева</h4>
+                        <p>Передано: 21.09.2025, 11:20 | От: Ольга Ольгина | Телефон: +7 (999) 444-56-78</p>
+                    </div>
+                    <div class="list-item" data-id="3">
+                        <h4>Елена Еленова</h4>
+                        <p>Передано: 22.09.2025, 13:10 | От: Дмитрий Дмитриев | Телефон: +7 (999) 333-44-55</p>
+                    </div>
+                    <div class="list-item" data-id="4">
+                        <h4>Владимир Владимиров</h4>
+                        <p>Передано: 23.09.2025, 15:25 | От: Татьяна Татьянова | Телефон: +7 (999) 666-77-88</p>
+                    </div>
+                    <div class="list-item" data-id="5">
+                        <h4>Светлана Светланова</h4>
+                        <p>Передано: 24.09.2025, 10:50 | От: Николай Николаев | Телефон: +7 (999) 999-00-11</p>
+                    </div>
+                    <div class="list-item" data-id="6">
+                        <h4>Андрей Андреев</h4>
+                        <p>Передано: 25.09.2025, 17:35 | От: Ирина Иринова | Телефон: +7 (999) 222-33-44</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вторая пара карточек -->
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Сохранённые блокноты</h3>
+                <div id="notebooks-list"></div>
+            </div>
+            <div class="card">
+                <h3>Сохранённые спичи</h3>
+                <div id="speeches-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для перезвона -->
+    <div id="callback-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h3>Детали перезвона</h3>
+            <div class="modal-section">
+                <h4>Время перезвона</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>Дата и время:</label>
+                        <input type="datetime-local" class="input-field" id="callback-datetime" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Личные данные</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>ФИО:</label>
+                        <input type="text" class="input-field" id="callback-fio" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Дата рождения:</label>
+                        <input type="date" class="input-field" id="callback-birthdate" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Контактные данные</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>Телефон:</label>
+                        <input type="tel" class="input-field" id="callback-phone" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Адрес:</label>
+                        <input type="text" class="input-field" id="callback-address" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Документы</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>Паспорт:</label>
+                        <input type="text" class="input-field" id="callback-passport" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>СНИЛС:</label>
+                        <input type="text" class="input-field" id="callback-snils" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>ИНН:</label>
+                        <input type="text" class="input-field" id="callback-inn" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>ОМС:</label>
+                        <input type="text" class="input-field" id="callback-oms" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Заметка</h4>
+                <div class="input-group modal-full-width">
+                    <textarea class="notebook" id="callback-note" readonly></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-danger" onclick="deleteCallback()">Удалить</button>
+                <button class="btn btn-primary" onclick="makeCallback()">Перезвонить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для переданного контакта -->
+    <div id="transfer-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h3>Детали переданного контакта</h3>
+            <div class="modal-section">
+                <h4>Информация о передаче</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>Дата и время передачи:</label>
+                        <input type="datetime-local" class="input-field" id="transfer-datetime" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Передал:</label>
+                        <input type="text" class="input-field" id="transfer-user" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Личные данные</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>ФИО:</label>
+                        <input type="text" class="input-field" id="transfer-fio" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Дата рождения:</label>
+                        <input type="date" class="input-field" id="transfer-birthdate" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Контактные данные</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>Телефон:</label>
+                        <input type="tel" class="input-field" id="transfer-phone" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Адрес:</label>
+                        <input type="text" class="input-field" id="transfer-address" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Документы</h4>
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>Паспорт:</label>
+                        <input type="text" class="input-field" id="transfer-passport" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>СНИЛС:</label>
+                        <input type="text" class="input-field" id="transfer-snils" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>ИНН:</label>
+                        <input type="text" class="input-field" id="transfer-inn" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>ОМС:</label>
+                        <input type="text" class="input-field" id="transfer-oms" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Заметка</h4>
+                <div class="input-group modal-full-width">
+                    <textarea class="notebook" id="transfer-note" readonly></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="rejectTransfer()">Отклонить</button>
+                <button class="btn btn-danger" onclick="deleteTransfer()">Удалить</button>
+                <button class="btn btn-primary" onclick="acceptTransfer()">Принять</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для блокнота -->
+    <div id="notebook-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <input id="notebook-title" class="input-field" style="font-size:1.1rem;font-weight:600;flex:1;background:transparent;color:var(--color-accent);" />
+                <button id="notebook-edit-title" class="btn" title="Редактировать название"><i class="fa fa-pen"></i></button>
+                <button id="notebook-fav" class="btn" title="Избранное"><i class="fa fa-star"></i></button>
+            </div>
+            <textarea class="notebook" id="notebook-content"></textarea>
+            <div class="modal-actions">
+                <button class="btn" id="notebook-edit-btn">Редактировать</button>
+                <button class="btn btn-primary" id="notebook-save-btn" style="display:none;">Сохранить</button>
+                <button class="btn btn-danger" id="notebook-delete-btn">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для спич -->
+    <div id="speech-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <input id="speech-title" class="input-field" style="font-size:1.1rem;font-weight:600;flex:1;background:transparent;color:var(--color-accent);" />
+                <button id="speech-edit-title" class="btn" title="Редактировать название"><i class="fa fa-pen"></i></button>
+                <button id="speech-fav" class="btn" title="Избранное"><i class="fa fa-star"></i></button>
+            </div>
+            <textarea class="notebook" id="speech-content"></textarea>
+            <div class="modal-actions">
+                <button class="btn" id="speech-edit-btn">Редактировать</button>
+                <button class="btn btn-primary" id="speech-save-btn" style="display:none;">Сохранить</button>
+                <button class="btn btn-danger" id="speech-delete-btn">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOMContentLoaded fired');
+            // Демонстрационные данные
+        const callbacks = [
+            {
+                id: 1,
+                fio: 'Петр Петров',
+                datetime: '2025-09-25T14:00',
+                phone: '+7 (999) 123-45-67',
+                birthdate: '1990-05-15',
+                address: 'Москва, ул. Ленина 10',
+                passport: '1234 567890',
+                snils: '123-456-789 00',
+                inn: '123456789012',
+                oms: '123456789012345',
+                note: 'Важный клиент'
+            },
+            {
+                id: 2,
+                fio: 'Анна Сидорова',
+                datetime: '2025-09-26T10:30',
+                phone: '+7 (999) 987-65-43',
+                birthdate: '1985-03-20',
+                address: 'СПб, ул. Невская 5',
+                passport: '9876 543210',
+                snils: '987-654-321 00',
+                inn: '987654321098',
+                oms: '987654321098765',
+                note: 'Потенциальный клиент'
+            },
+            {
+                id: 3,
+                fio: 'Иван Иванов',
+                datetime: '2025-09-27T16:00',
+                phone: '+7 (999) 111-22-33',
+                birthdate: '1978-11-05',
+                address: 'Казань, ул. Баумана 7',
+                passport: '1111 222333',
+                snils: '111-222-333 44',
+                inn: '111222333444',
+                oms: '111222333444555',
+                note: 'Старый клиент'
+            },
+            {
+                id: 4,
+                fio: 'Мария Кузнецова',
+                datetime: '2025-09-28T12:15',
+                phone: '+7 (999) 444-55-66',
+                birthdate: '1995-07-12',
+                address: 'Екатеринбург, ул. Малышева 20',
+                passport: '4444 555666',
+                snils: '444-555-666 77',
+                inn: '444555666777',
+                oms: '444555666777888',
+                note: 'Новый контакт'
+            },
+            {
+                id: 5,
+                fio: 'Алексей Смирнов',
+                datetime: '2025-09-29T09:45',
+                phone: '+7 (999) 777-88-99',
+                birthdate: '1982-09-30',
+                address: 'Новосибирск, ул. Красный проспект 15',
+                passport: '7777 888999',
+                snils: '777-888-999 00',
+                inn: '777888999000',
+                oms: '777888999000111',
+                note: 'Требует внимания'
+            },
+            {
+                id: 6,
+                fio: 'Ольга Попова',
+                datetime: '2025-09-30T14:30',
+                phone: '+7 (999) 000-11-22',
+                birthdate: '1991-01-18',
+                address: 'Владивосток, ул. Светланская 25',
+                passport: '0000 111222',
+                snils: '000-111-222 33',
+                inn: '000111222333',
+                oms: '000111222333444',
+                note: 'Срочный перезвон'
+            }
+        ];
+
+        const transfers = [
+            {
+                id: 1,
+                datetime: '2025-09-20T16:45',
+                user: 'Алексей Алексеев',
+                fio: 'Сергей Сергеев',
+                birthdate: '1975-12-10',
+                phone: '+7 (999) 555-12-34',
+                address: 'Екатеринбург, ул. Пушкина 15',
+                passport: '1111 222333',
+                snils: '111-222-333 44',
+                inn: '111222333444',
+                oms: '111222333444555',
+                note: 'Передан для обработки'
+            },
+            {
+                id: 2,
+                datetime: '2025-09-21T11:20',
+                user: 'Ольга Ольгина',
+                fio: 'Мария Мариева',
+                birthdate: '1992-07-25',
+                phone: '+7 (999) 444-56-78',
+                address: 'Новосибирск, ул. Лермонтова 20',
+                passport: '4444 555666',
+                snils: '444-555-666 77',
+                inn: '444555666777',
+                oms: '444555666777888',
+                note: 'Срочный контакт'
+            },
+            {
+                id: 3,
+                datetime: '2025-09-22T13:10',
+                user: 'Дмитрий Дмитриев',
+                fio: 'Елена Еленова',
+                birthdate: '1988-04-14',
+                phone: '+7 (999) 333-44-55',
+                address: 'Челябинск, ул. Кирова 30',
+                passport: '3333 444555',
+                snils: '333-444-555 66',
+                inn: '333444555666',
+                oms: '333444555666777',
+                note: 'Передано от коллеги'
+            },
+            {
+                id: 4,
+                datetime: '2025-09-23T15:25',
+                user: 'Татьяна Татьянова',
+                fio: 'Владимир Владимиров',
+                birthdate: '1965-08-22',
+                phone: '+7 (999) 666-77-88',
+                address: 'Омск, ул. Ленина 40',
+                passport: '6666 777888',
+                snils: '666-777-888 99',
+                inn: '666777888999',
+                oms: '666777888999000',
+                note: 'Старый клиент'
+            },
+            {
+                id: 5,
+                datetime: '2025-09-24T10:50',
+                user: 'Николай Николаев',
+                fio: 'Светлана Светланова',
+                birthdate: '1998-12-03',
+                phone: '+7 (999) 999-00-11',
+                address: 'Красноярск, ул. Маркса 50',
+                passport: '9999 000111',
+                snils: '999-000-111 22',
+                inn: '999000111222',
+                oms: '999000111222333',
+                note: 'Новый потенциал'
+            },
+            {
+                id: 6,
+                datetime: '2025-09-25T17:35',
+                user: 'Ирина Иринова',
+                fio: 'Андрей Андреев',
+                birthdate: '1980-06-17',
+                phone: '+7 (999) 222-33-44',
+                address: 'Пермь, ул. Комсомольская 60',
+                passport: '2222 333444',
+                snils: '222-333-444 55',
+                inn: '222333444555',
+                oms: '222333444555666',
+                note: 'Требует проверки'
+            }
+        ];
+
+        const notebooks = [
+            { id: 1, title: 'Заборы', content: 'Информация и заметки по теме заборов: поставщики, цены, сроки доставки.', date: '01.09.2025', fav: true },
+            { id: 2, title: 'Терминология', content: 'Список терминов и определений, используемых в проекте. Полезно для новых сотрудников.', date: '05.09.2025' },
+            { id: 3, title: 'Важно', content: 'Ключевые моменты и напоминания: отчёты, встречи, дедлайны.', date: '10.09.2025' },
+            { id: 4, title: '1111', content: 'Тестовая заметка с внутренними пометками и ссылками.', date: '12.09.2025' },
+            { id: 5, title: 'ссылки', content: 'Коллекция полезных ссылок: порталы, документы, инструкции.', date: '15.09.2025' },
+            { id: 6, title: 'Дата создания', content: 'Шаблонная заметка с примером даты создания и описанием.', date: '20.09.2025' }
+        ];
+
+        const speeches = [
+            { id: 1, title: 'Поликлиника', content: 'Приветствие, вопросы про ОМС и направления, как записать на приём.', date: '02.09.2025' },
+            { id: 2, title: 'ОМС', content: 'Ключевые фразы о мед. обслуживании, что уточнить у клиента.', date: '04.09.2025', fav: true },
+            { id: 3, title: 'Кардиолог', content: 'Специфика общения с пациентами кардиолога, частые вопросы.', date: '08.09.2025' },
+            { id: 4, title: 'Домофон', content: 'Как работать с жалобами и проблемами доступа по домофону.', date: '11.09.2025' },
+            { id: 5, title: 'СОЦ Фонд', content: 'Сценарий разговора по социальному фонду и подтверждающие документы.', date: '18.09.2025' }
+        ];
+
+        console.log('Arrays defined, callbacks length:', callbacks.length);
+
+        // Функция для рендеринга списков
+        function renderLists() {
+            // Рендеринг перезвонов
+            try {
+                const callbacksList = document.getElementById('callbacks-list');
+                if (callbacksList) {
+                    callbacksList.innerHTML = '';
+                    callbacks.forEach(callback => {
+                        const item = document.createElement('div');
+                        item.className = 'list-item';
+                        item.setAttribute('data-id', callback.id);
+                        item.innerHTML = `
+                            <h4>${callback.fio}</h4>
+                            <p>Дата: ${new Date(callback.datetime).toLocaleString('ru-RU')} | Телефон: ${callback.phone}</p>
+                        `;
+                        callbacksList.appendChild(item);
+                    });
+                }
+            } catch (err) {
+                console.error('Error rendering callbacks', err);
+            }
+
+            // Рендеринг переданных контактов
+            try {
+                const transfersList = document.getElementById('transfers-list');
+                if (transfersList) {
+                    transfersList.innerHTML = '';
+                    transfers.forEach(transfer => {
+                        const item = document.createElement('div');
+                        item.className = 'list-item';
+                        item.setAttribute('data-id', transfer.id);
+                        item.innerHTML = `
+                            <h4>${transfer.fio}</h4>
+                            <p>Передано: ${new Date(transfer.datetime).toLocaleString('ru-RU')} | От: ${transfer.user} | Телефон: ${transfer.phone}</p>
+                        `;
+                        transfersList.appendChild(item);
+                    });
+                }
+            } catch (err) {
+                console.error('Error rendering transfers', err);
+            }
+
+            // Рендеринг блокнотов
+            try {
+                const notebooksList = document.getElementById('notebooks-list');
+                if (notebooksList) {
+                    notebooksList.innerHTML = '';
+                    notebooks.forEach(notebook => {
+                        const item = document.createElement('div');
+                        item.className = 'list-item';
+                        item.setAttribute('data-id', notebook.id);
+                        item.innerHTML = `
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <strong style="color:var(--color-accent);">${notebook.title}</strong>
+                                <span style="color:var(--color-text-second);font-size:0.9rem;">${notebook.date || ''}</span>
+                                <div style="margin-left:auto;display:flex;gap:10px;">
+                                    <button class="btn icon-only" data-action="fav"><i class="fa ${notebook.fav ? 'fa-star' : 'fa-star-o'}"></i></button>
+                                    <button class="btn icon-only" data-action="edit"><i class="fa fa-pen"></i></button>
+                                    <button class="btn icon-only" data-action="delete"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <p style="margin-top:6px;">${notebook.content.substring(0, 80)}${notebook.content.length>80?'...':''}</p>
+                        `;
+                        notebooksList.appendChild(item);
+                    });
+                }
+            } catch (err) {
+                console.error('Error rendering notebooks', err);
+            }
+
+            // Рендеринг спичи
+            try {
+                const speechesList = document.getElementById('speeches-list');
+                if (speechesList) {
+                    speechesList.innerHTML = '';
+                    speeches.forEach(speech => {
+                        const item = document.createElement('div');
+                        item.className = 'list-item';
+                        item.setAttribute('data-id', speech.id);
+                        item.innerHTML = `
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <strong style="color:var(--color-accent);">${speech.title}</strong>
+                                <span style="color:var(--color-text-second);font-size:0.9rem;">${speech.date || ''}</span>
+                                <div style="margin-left:auto;display:flex;gap:10px;">
+                                    <button class="btn icon-only" data-action="fav"><i class="fa ${speech.fav ? 'fa-star' : 'fa-star-o'}"></i></button>
+                                    <button class="btn icon-only" data-action="edit"><i class="fa fa-pen"></i></button>
+                                    <button class="btn icon-only" data-action="delete"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <p style="margin-top:6px;">${speech.content.substring(0, 80)}${speech.content.length>80?'...':''}</p>
+                        `;
+                        speechesList.appendChild(item);
+                    });
+                }
+            } catch (err) {
+                console.error('Error rendering speeches', err);
+            }
+        }
+
+        // Вызов рендера при инициализации
+        renderLists();
+
+        // Функции для модальных окон
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('visible');
+        }
+
+        function closeModal(modalId) {
+            console.log('Closing modal:', modalId);
+            document.getElementById(modalId).classList.remove('visible');
+        }
+
+        // Обработчики для модальных окон
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modal = btn.closest('.modal-overlay');
+                modal.classList.remove('visible');
+            });
+        });
+        document.getElementById('callbacks-list').addEventListener('click', (e) => {
+            const item = e.target.closest('.list-item');
+            if (item) {
+                const id = parseInt(item.dataset.id);
+                const callback = callbacks.find(c => c.id === id);
+                if (callback) {
+                    document.getElementById('callback-datetime').value = callback.datetime;
+                    document.getElementById('callback-fio').value = callback.fio;
+                    document.getElementById('callback-birthdate').value = callback.birthdate;
+                    document.getElementById('callback-phone').value = callback.phone;
+                    document.getElementById('callback-address').value = callback.address;
+                    document.getElementById('callback-passport').value = callback.passport;
+                    document.getElementById('callback-snils').value = callback.snils;
+                    document.getElementById('callback-inn').value = callback.inn;
+                    document.getElementById('callback-oms').value = callback.oms;
+                    document.getElementById('callback-note').value = callback.note;
+                    openModal('callback-modal');
+                }
+            }
+        });
+
+        // Обработчики для переданных контактов
+        document.getElementById('transfers-list').addEventListener('click', (e) => {
+            const item = e.target.closest('.list-item');
+            if (item) {
+                const id = parseInt(item.dataset.id);
+                const transfer = transfers.find(t => t.id === id);
+                if (transfer) {
+                    document.getElementById('transfer-datetime').value = transfer.datetime;
+                    document.getElementById('transfer-user').value = transfer.user;
+                    document.getElementById('transfer-fio').value = transfer.fio;
+                    document.getElementById('transfer-birthdate').value = transfer.birthdate;
+                    document.getElementById('transfer-phone').value = transfer.phone;
+                    document.getElementById('transfer-address').value = transfer.address;
+                    document.getElementById('transfer-passport').value = transfer.passport;
+                    document.getElementById('transfer-snils').value = transfer.snils;
+                    document.getElementById('transfer-inn').value = transfer.inn;
+                    document.getElementById('transfer-oms').value = transfer.oms;
+                    document.getElementById('transfer-note').value = transfer.note;
+                    openModal('transfer-modal');
+                }
+            }
+        });
+
+        // Обработчики для блокнотов
+        document.getElementById('notebooks-list').addEventListener('click', (e) => {
+            const item = e.target.closest('.list-item');
+            if (item) {
+                const id = parseInt(item.dataset.id);
+                const notebook = notebooks.find(n => n.id === id);
+                if (notebook) {
+                    document.getElementById('notebook-content').value = notebook.content;
+                    openModal('notebook-modal');
+                }
+            }
+        });
+
+        // Обработчики для спичи
+        document.getElementById('speeches-list').addEventListener('click', (e) => {
+            const item = e.target.closest('.list-item');
+            if (item) {
+                const id = parseInt(item.dataset.id);
+                const speech = speeches.find(s => s.id === id);
+                if (speech) {
+                    document.getElementById('speech-content').innerHTML = speech.content;
+                    openModal('speech-modal');
+                }
+            }
+        });
+
+        // Функции для действий
+        function deleteCallback() {
+            alert('Перезвон удален');
+            closeModal('callback-modal');
+        }
+
+        function makeCallback() {
+            alert('Перезвон выполнен');
+            closeModal('callback-modal');
+        }
+
+        function rejectTransfer() {
+            alert('Контакт отклонен');
+            closeModal('transfer-modal');
+        }
+
+        function deleteTransfer() {
+            alert('Контакт удален');
+            closeModal('transfer-modal');
+        }
+
+        function acceptTransfer() {
+            alert('Контакт принят');
+            closeModal('transfer-modal');
+        }
+
+        // Обработчики для аватара
+        document.getElementById('upload-avatar').addEventListener('click', () => {
+            alert('Функция загрузки аватара');
+        });
+
+        document.getElementById('delete-avatar').addEventListener('click', () => {
+            alert('Аватар удален');
+        });
+        });
+    </script>
+</body>
+</html>

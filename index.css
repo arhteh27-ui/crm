@@ -1,0 +1,699 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   1. ПЕРЕМЕННЫЕ (:root)
+   ========================================================================== */
+:root {
+  /* Шрифты */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Размеры шрифта (для компонентов и текста) */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-md: 1.125rem; /* 18px */
+  --font-size-lg: 1.25rem;  /* 20px */
+  --font-size-xl: 1.5rem;   /* 24px */
+
+  /* Отступы (для margin, padding, gap) - теперь частично адаптивные */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem;  /* 8px */
+  --space-md: clamp(0.75rem, 1.5vw, 1rem);    /* 12px -> 16px */
+  --space-lg: clamp(1rem, 2.5vw, 1.5rem);  /* 16px -> 24px */
+  --space-xl: clamp(1.5rem, 4vw, 2rem);    /* 24px -> 32px */
+
+  /* Скругления */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 50%;
+
+  /* Переходы */
+  --transition-main: all 0.2s ease-in-out;
+  
+  /* --- Темная тема (по умолчанию) --- */
+  --color-bg: #1a1a1a;
+  --color-bg-card: #1e1e1e;
+  --color-bg-light: #2a2a2a;
+  --color-border: #333;
+  --color-border-light: #3c3c3c;
+  --color-text-main: #ffffffde;
+  --color-text-second: #8a8a8ad9;
+  --color-accent: #ffd700;
+  --color-accent-hover: #fbff16;
+  --color-success: #4caf4faf;
+  --color-success-hover: rgba(76, 175, 80, .1);
+  --color-danger: #f44336b4;
+  --color-danger-hover: rgba(244, 67, 54, .1);
+  --color-warning: #ffa040;
+  --color-warning-hover: rgba(255, 159, 64, .1);
+  --color-info: #4bc0c0b6;
+  --color-info-hover: rgba(75, 192, 192, .1);
+  --shadow-main: 0 15px 10px rgba(0, 0, 0, .555);
+  --shadow-card: 0 15px 10px rgba(0, 0, 0, .333);
+  --shadow-focus: 0 0 0 3px rgba(255, 217, 0, 0.055);
+  --overlay-bg: rgba(0, 0, 0, .7);
+  --accent-shadow: rgba(255, 215, 0, .2); 
+  --inset-shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+/* --- Светлая тема --- */
+:root.light-theme,
+html.light-theme {
+  --color-bg: #eeeeee;
+  --color-bg-card: #e2e2e2;
+  --color-bg-light: #f0f0f0;
+  --color-text-main: #66463b;
+  --color-text-second: #5e5e5e;
+  --color-accent: #8c6e63;
+  --color-accent-hover: #7a5a50;
+  --color-success: #2e7d32;
+  --color-success-hover: rgba(46, 125, 50, .12);
+  --color-danger: #d32f2fad;
+  --color-danger-hover: rgba(211, 47, 47, .12);
+  --color-warning: #ff9900b0;
+  --color-warning-hover: rgba(255, 152, 0, .12);
+  --color-info: #17a3b8be;
+  --color-info-hover: rgba(23, 162, 184, .12);
+  --color-border: #0000002f;
+  --color-border-light: #d6d6d6;
+  --shadow-main: 0 15px 15px rgba(0, 0, 0, .333);
+  --shadow-card: 0 10px 10px rgba(0, 0, 0, .333);
+  --shadow-focus: 0 0 0 3px rgba(140, 110, 99, .12);
+  --overlay-bg: rgba(0, 0, 0, .712);
+  --accent-shadow: rgba(140, 110, 99, .15);
+  --inset-shadow-color: rgba(0, 0, 0, 0.411);
+}
+
+/* ==========================================================================
+   2. БАЗОВЫЕ СТИЛИ И СБРОС
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text-main);
+  margin-top: 70px; 
+  padding: 0 var(--space-md);
+  overflow-x: hidden;
+  font-size: var(--font-size-base);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* Кастомные скроллбары под стиль проекта */
+body, .user-list {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--color-border-light) var(--color-bg); /* thumb / track */
+}
+
+/* Chrome/Safari/Edge */
+body::-webkit-scrollbar, .user-list::-webkit-scrollbar {
+  width: var(--space-sm);
+  height: var(--space-sm);
+}
+body::-webkit-scrollbar-track, .user-list::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+body::-webkit-scrollbar-thumb, .user-list::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-light);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-bg);
+}
+body::-webkit-scrollbar-thumb:hover, .user-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-bg);
+}
+
+/* ==========================================================================
+   3. УТИЛИТЫ (HELPERS)
+   ========================================================================== */
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .transition-base {
+    transition: var(--transition-main);
+  }
+
+  /* Локальная утилита для уменьшенного отступа под блокнотом на странице звонка */
+  .mb-override {
+    margin-bottom: var(--space-xs);
+  }
+}
+
+/* ==========================================================================
+   4. СТИЛИ ЛЕЙАУТА (РАЗМЕТКИ)
+   ========================================================================== */
+@layer components {
+  .main-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: var(--space-xl) auto;
+  }
+}
+
+/* ==========================================================================
+   5. ТИПОГРАФИКА
+   ========================================================================== */
+h1, h2, h3, h4 {
+  font-family: 'Oswald', sans-serif;
+  color: var(--color-text-main);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 4vw, var(--font-size-xl));
+  color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 3vw, var(--font-size-lg));
+  color: var(--color-text-second);
+  margin-bottom: var(--space-md);
+}
+
+h4 {
+  font-size: var(--font-size-md);
+}
+
+/* ==========================================================================
+   6. КОМПОНЕНТЫ
+   ========================================================================== */
+
+/* --- Аватары (Avatars) --- */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  line-height: 1;
+  border: 2px solid var(--color-border);
+}
+.avatar-sm { width: 32px; height: 32px; }
+.avatar-md { width: 48px; height: 48px; }
+.avatar-lg { width: 64px; height: 64px; }
+
+/* --- Кнопки (Buttons) --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 44px;
+  padding: 0 var(--space-md);
+  min-width: 150px;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border-light);
+  color: var(--color-text-main);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-main);
+}
+.btn:hover {
+  background: var(--color-border-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.btn:focus-visible, .btn:focus {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.btn.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+.btn.btn-primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+.btn.btn-danger { background: transparent; border-color: var(--color-danger); color: var(--color-danger); }
+.btn.btn-danger:hover { background: var(--color-danger-hover); }
+.btn.btn-success { background: transparent; border-color: var(--color-success); color: var(--color-success); }
+.btn.btn-success:hover { background: var(--color-success-hover); }
+.btn.btn-warning { background: transparent; border-color: var(--color-warning); color: var(--color-warning); }
+.btn.btn-warning:hover { background: var(--color-warning-hover); }
+.btn.btn-info { background: transparent; border-color: var(--color-info); color: var(--color-info); }
+.btn.btn-info:hover { background: var(--color-info-hover); }
+.btn.btn-outline-primary { background: var(--color-success); border-color: var(--color-accent); color: var(--color-accent); }
+.btn.btn-outline-primary:hover { background: var(--color-accent); color: var(--color-bg); }
+.btn.btn-outline-secondary { background: transparent; border-color: var(--color-border-light); color: var(--color-text-main); }
+.btn.btn-outline-secondary:hover { background: var(--color-bg-light); color: var(--color-text-main); }
+.btn.btn-outline-success { background: transparent; border-color: var(--color-success); color: var(--color-success); }
+.btn.btn-outline-success:hover { background: var(--color-success); color: var(--color-bg); }
+.btn.btn-outline-danger { background: transparent; border-color: var(--color-danger); color: var(--color-danger); }
+.btn.btn-outline-danger:hover { background: var(--color-danger); color: var(--color-bg); }
+.btn.btn-outline-warning { background: transparent; border-color: var(--color-warning); color: var(--color-warning); }
+.btn.btn-outline-warning:hover { background: var(--color-warning); color: var(--color-bg); }
+.btn.btn-outline-info { background: transparent; border-color: var(--color-info); color: var(--color-info); }
+.btn.btn-outline-info:hover { background: var(--color-info); color: var(--color-bg); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; background: var(--color-bg-light); color: var(--color-text-second); transform: none; box-shadow: none; }
+.btn.active { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); box-shadow: inset 0 2px 4px var(--inset-shadow-color); }
+.btn.btn-sm { height: 40px; padding: 0 var(--space-md); font-size: var(--font-size-sm); min-width: 120px; }
+.btn.btn-lg { height: 52px; padding: 0 var(--space-lg); font-size: var(--font-size-md); min-width: 180px; }
+.btn.btn-full-width { width: 100%; }
+.btn-ghost { background: transparent; color: var(--color-text-main); border: none; }
+.btn-ghost:hover { background: var(--color-bg-light); transform: none; box-shadow: none; }
+.btn-cancel { background: transparent; color: var(--color-text-second); }
+.btn-outline { background: transparent; color: var(--color-accent); border: 1px dashed var(--color-accent); }
+.btn.btn-call { border-color: var(--color-accent); color: var(--color-accent); font-size: var(--font-size-lg); }
+.btn.btn-call:hover { background: var(--color-accent); color: var(--color-bg); }
+.btn-login { background: var(--color-accent); color: var(--color-bg); font-size: var(--font-size-md); box-shadow: var(--shadow-main);border-color: none;}
+.btn-login:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn.btn-status-red:hover { background: var(--color-danger-hover); color: var(--color-danger); border-color: var(--color-danger); }
+.btn.btn-status-green:hover { background: var(--color-success-hover); color: var(--color-success); border-color: var(--color-success); }
+.btn.btn-status-yellow:hover { background: var(--color-warning-hover); color: var(--color-warning); border-color: var(--color-warning); }
+.btn.btn-status-blue:hover { background: var(--color-info-hover); color: var(--color-info); border-color: var(--color-info); }
+
+/* --- Кнопки-иконки (Icon Buttons) --- */
+.btn-icon, .btn.icon-only {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--color-text-second);
+  transition: var(--transition-main);
+}
+.btn-icon:hover, .btn.icon-only:hover {
+  color: var(--color-accent);
+  background: transparent;
+  transform: translateY(-2px);
+}
+.btn-icon:active, .btn.icon-only:active {
+  transform: scale(.95);
+  transition-duration: 100ms;
+}
+.btn-icon svg, .btn.icon-only svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.btn-add:hover, .btn-save:hover { color: var(--color-success); }
+.btn-close:hover, .btn-delete:hover { color: var(--color-danger); }
+
+/* --- Календарь (Calendar & Flatpickr) --- */
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); }
+.calendar-header button { background: none; border: none; color: var(--color-text-second); cursor: pointer; font-size: var(--font-size-lg); }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-xs); text-align: center; }
+.calendar-grid div { padding: var(--space-sm) var(--space-xs); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition-main); }
+.calendar-day-name { color: var(--color-text-second); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); cursor: default; }
+.calendar-day:hover { background-color: var(--color-border-light); }
+.calendar-day.selected { background-color: var(--color-accent); color: var(--color-bg); font-weight: var(--font-weight-bold); }
+.calendar-day.today { border: 1px solid var(--color-accent); }
+.time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+.time-slot { padding: var(--space-sm); text-align: center; background-color: var(--color-bg-light); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition-main); }
+.time-slot:hover { background-color: var(--color-bg-light); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+.time-slot.selected { background-color: var(--color-accent); color: var(--color-bg); font-weight: var(--font-weight-bold); border-color: var(--color-accent); box-shadow: var(--shadow-card); }
+
+/* --- Список сотрудников (Transfer Modal) --- */
+.user-list .user-item { background: transparent; }
+.user-list .user-item:nth-child(odd) { background-color: var(--color-bg-card); }
+.user-list .user-item:nth-child(even) { background-color: var(--color-bg-light); }
+.user-list .user-item.selected { background-color: var(--color-bg) !important; color: var(--color-bg) !important; border-color: var(--color-accent) !important; }
+
+/* Overrides for Flatpickr */
+.flatpickr-calendar { background: var(--color-bg) !important; border-radius: var(--radius-lg) !important; border: 1px solid var(--color-border) !important; box-shadow: var(--shadow-card) !important; }
+.flatpickr-months .flatpickr-month, .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month { color: var(--color-text-second) !important; fill: var(--color-text-second) !important; }
+.flatpickr-months .flatpickr-prev-month:hover svg, .flatpickr-months .flatpickr-next-month:hover svg { fill: var(--color-accent) !important; }
+span.flatpickr-weekday, .flatpickr-day, .numInput, .cur-month { color: var(--color-text-second) !important; }
+.flatpickr-day:hover { background: var(--color-border-light) !important; }
+.flatpickr-day.disabled, .flatpickr-day.disabled:hover { color: var(--color-border) !important; background: none !important; cursor: not-allowed; }
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange, .flatpickr-day.selected:hover { background: var(--color-accent) !important; border-color: var(--color-accent) !important; color: var(--color-bg) !important; }
+.flatpickr-day.today { border-color: var(--color-accent) !important; }
+.flatpickr-day.today:hover { background: var(--color-border-light) !important; color: var(--color-text-main) !important; }
+.flatpickr-time, .flatpickr-time input, .flatpickr-time .flatpickr-am-pm { background: var(--color-bg) !important; color: var(--color-text-second) !important; border: none !important; }
+
+/* --- Модальные окна (Modals) --- */
+.modal-overlay { position: fixed; top: 0; left: 0; z-index: 1000; width: 100%; height: 100%; background-color: var(--overlay-bg); display: flex; align-items: center; justify-content: center; padding: var(--space-md); }
+.modal-content { background-color: var(--color-bg-card); padding: var(--space-lg); border-radius: var(--radius-xl); box-shadow: var(--shadow-main); width: 100%; max-width: 600px; }
+
+/* --- Навигация (Navigation) --- */
+.profile-tabs { display: flex; gap: var(--space-lg); border-bottom: 1px solid var(--color-border); margin-top: var(--space-md);justify-content: center;overflow-x: auto;white-space: nowrap;scrollbar-width: none;}
+.profile-tabs::-webkit-scrollbar {display: none;}
+.profile-tab { background: none; display: flex; border: none; color: var(--color-text-second); font-family: var(--font-body); font-size: var(--font-size-base); font-weight: var(--font-weight-normal); align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-xl); cursor: pointer; position: relative; transition: color var(--transition-main); flex-shrink: 0; }
+.profile-tab:hover { color: var(--color-text-main); }
+.profile-tab.active { color: var(--color-accent); font-weight: var(--font-weight-bold); }
+.profile-tab::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background-color: var(--color-accent); transform: scaleX(0); transition: transform 0.3s ease; }
+.profile-tab.active::after { transform: scaleX(1); }
+
+/* --- Переключатели (Switchers & Toggles) --- */
+.toggles-row { display: flex; gap: var(--space-xl); align-items: center; margin-top: var(--space-sm); flex-wrap: wrap; }
+.toggle-group { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 220px; }
+.switcher { display: flex; background-color: var(--color-bg); border: 1px solid var(--color-border-light); border-radius: 15px; padding: var(--space-xs); width: fit-content; box-shadow: inset 0 2px 4px var(--inset-shadow-color); }
+.switcher-btn { background: transparent; border: none; color: var(--color-text-second); height: 34px; min-width: 120px; padding: 0 14px; border-radius: var(--radius-md); cursor: pointer; font-family: var(--font-heading); font-size: var(--font-size-base); font-weight: var(--font-weight-bold); letter-spacing: .02em; text-transform: uppercase; transition: all .3s ease; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: var(--space-sm); }
+.switcher-btn.active { background: var(--color-accent); color: var(--color-bg); box-shadow: 0 4px 10px var(--accent-shadow); border-radius: var(--radius-lg); }
+.toggle-switch { display: inline-block; position: relative; cursor: pointer; }
+.toggle-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.toggle-switch .switch-track { display: inline-block; width: 56px; height: 30px; background: var(--color-bg-light); border-radius: 999px; border: 1px solid var(--color-border-light); box-sizing: border-box; position: relative; transition: background .3s ease, border-color .3s ease; }
+.toggle-switch .switch-thumb { position: absolute; top: 50%; left: 2px; width: 24px; height: 24px; background: var(--color-bg); border-radius: var(--radius-full); box-shadow: 0 2px 6px var(--inset-shadow-color); transform: translateY(-50%); transition: transform .3s ease-in-out, background .3s ease, left .3s ease; }
+.toggle-switch input:checked+.switch-track { background: var(--color-accent); border-color: var(--color-accent); }
+.toggle-switch input:checked+.switch-track .switch-thumb { transform: translateY(-50%) translateX(26px); background: var(--color-bg); }
+.toggle-switch--lg .switch-track { width: 82px; height: 44px; }
+.toggle-switch--lg .switch-thumb { width: 36px; height: 36px; left: 3px; }
+.toggle-switch--lg input:checked+.switch-track .switch-thumb { transform: translateY(-50%) translateX(38px); }
+.toggle-switch input:focus-visible+.switch-track { box-shadow: var(--shadow-focus); }
+
+/* --- Поля ввода (Forms & Inputs) --- */
+.input-group { margin: none; }
+.input-group label { margin: none; font-size: var(--font-size-sm); color: var(--color-text-second); font-weight: var(--font-weight-normal); font-family: var(--font-heading); }
+.input-field { width: 100%; height: 40px; margin: none; background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: 15px; color: var(--color-text-main); font-size: var(--font-size-base); box-sizing: border-box; font-family: var(--font-body); transition: var(--transition-main); padding: var(--space-md); text-align: left; }
+.input-field:focus { outline: none; border-color: var(--color-accent); box-shadow: var(--shadow-focus); }
+textarea.input-field { min-height: 100px; margin-bottom: var(--space-md); }
+select.input-field { 
+  cursor: pointer; 
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; 
+  background-color: var(--color-bg);
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e"); 
+  background-repeat: no-repeat; 
+  background-position: right var(--space-md) center; 
+  background-size: 16px; 
+  padding-right: calc(var(--space-md) + 24px);
+  color: var(--color-text-main);
+  font-size: var(--font-size-base);
+}
+/* Форсируем видимость текста независимо от наследованных стилей */
+.select-field { color: var(--color-text-main) !important; }
+.select-field option { color: var(--color-text-main); }
+.select-field:disabled { opacity: .6; }
+/* Кастомная обертка для отображения значения select */
+.select-wrapper .select-display { font-family: var(--font-body); }
+.select-wrapper { position: relative; }
+.select-wrapper::after { content:""; position:absolute; top:50%; right: var(--space-md); width:8px; height:8px; pointer-events:none; transform: translateY(-50%) rotate(45deg); border-right:2px solid var(--color-text-main); border-bottom:2px solid var(--color-text-main); opacity:.7; }
+select.input-field:focus { border-color: var(--color-accent); box-shadow: var(--shadow-focus); }
+select.input-field option { 
+  background-color: var(--color-bg-light); 
+  color: var(--color-text-main); 
+  padding: var(--space-sm); 
+  border: none;
+  font-size: var(--font-size-base);
+}
+select.input-field option:hover, 
+select.input-field option:focus, 
+select.input-field option:checked { 
+  background-color: var(--color-accent); 
+  color: var(--color-bg); 
+}
+
+/* Дополнительные стили для обеспечения видимости select */
+select.input-field::-ms-expand {
+  display: none; /* Убираем стрелку в IE */
+}
+select.input-field {
+  position: relative;
+  z-index: 1;
+}
+/* Обеспечиваем видимость dropdown в разных браузерах */
+select.input-field:not([multiple]) {
+  height: 40px;
+  line-height: 1.5;
+}
+select.input-field[size] {
+  height: auto;
+}
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-container .fa-magnifying-glass {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-second);
+  pointer-events: none;
+}
+.search-container .input-field {
+  padding-left: 36px; /* Оставляем место для иконки */
+}
+
+/* Стили для кастомного выпадающего списка (select) */
+.custom-select { position: relative; width: 100%; }
+.select-selected { width: 100%; height: 40px; background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: 15px; padding: 0 var(--space-md); color: var(--color-text-main); font-size: var(--font-size-base); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition-main); }
+.select-selected.open { border-color: var(--color-accent); box-shadow: var(--shadow-focus); }
+.select-items { position: absolute; top: calc(100% + var(--space-xs)); left: 0; right: 0; background-color: var(--color-bg-light); border: 1px solid var(--color-border); border-radius: 15px; z-index: 10; max-height: 200px; overflow-y: auto; display: none; }
+.select-items div { padding: var(--space-sm) var(--space-lg); cursor: pointer; transition: background-color .1s ease-in-out; border-radius: var(--radius-md); }
+.select-items div:hover { background-color: var(--color-border-light); }
+
+/* --- Таблицы (Tables) --- */
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+th, td { padding: var(--space-sm); text-align: left; border-bottom: 1px solid var(--color-bg-light); font-weight: var(--font-weight-normal); }
+thead th { font-family: var(--font-heading); font-weight: var(--font-weight-bold); color: var(--color-accent); text-transform: uppercase; }
+tbody tr { transition: background-color var(--transition-main); }
+tbody tr:nth-child(odd) { background-color: rgba(0, 0, 0, .1); }
+tbody tr:hover { background-color: var(--color-bg-card); }
+tbody td { font-family: var(--font-heading); font-weight: var(--font-weight-bold); color: var(--color-text-second); }
+.table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg); gap: var(--space-lg); flex-wrap: wrap; }
+.pagination-footer { display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-lg); margin-top: var(--space-sm); border-top: 1px solid var(--color-border-light); flex-wrap: wrap; gap: var(--space-md); }
+.rows-per-page, .pagination-controls { display: flex; align-items: center; gap: var(--space-sm); }
+.rows-per-page label, .pagination-controls span { font-size: var(--font-size-sm); color: var(--color-text-second); }
+.rows-per-page select { background-color: var(--color-bg-light); font-size: var(--font-size-sm); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); color: var(--color-text-main); padding: var(--space-xs); width: 50px; }
+.pagination-controls button { background: var(--color-bg-light); border: 1px solid var(--color-border-light); color: var(--color-text-main); width: 35px; height: 35px; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition-main); }
+.pagination-controls button:hover:not(:disabled) { background-color: var(--color-accent); color: var(--color-bg); }
+.pagination-controls button:disabled { opacity: .5; cursor: not-allowed; }
+
+
+/* ==========================================================================
+   7. МЕДИА-ЗАПРОСЫ (Адаптивность)
+   ========================================================================== */
+@media (min-width: 768px) {
+  body {
+    padding: 0 var(--space-lg);
+  }
+}
+
+/* Шапка следует тем же правилам ширины, что и .main-container (max-width: 1400px, центрирование) */
+
+/* ==========================================================================
+   8. АНИМАЦИИ ДЛЯ КНОПОК (Button Effects)
+   ========================================================================== */
+@layer components {
+  /* Общие переменные */
+  :root {
+    --btnfx-sheen: linear-gradient(120deg, transparent, rgba(255,255,255,.25), transparent);
+  }
+
+  /* 1) Shimmer (продольный блик) — улучшенная версия */
+  .btnfx-shimmer { position: relative; overflow: hidden; backface-visibility: hidden; }
+  .btnfx-shimmer::before,
+  .btnfx-shimmer::after { content: ''; position: absolute; pointer-events: none; will-change: transform, opacity; }
+  /* Узкая яркая полоса (спекуляр) */
+  .btnfx-shimmer::before { inset: -28% auto -28% -45%; width: 26%; background: linear-gradient(16deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 48%, rgba(255,255,255,0) 100%); filter: blur(.6px); transform: translateX(-120%) rotate(16deg); opacity: 0; }
+  /* Мягкая широкая полоса для глубины */
+  .btnfx-shimmer::after { inset: -35% auto -35% -55%; width: 50%; background: linear-gradient(16deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.16) 45%, rgba(255,255,255,0) 100%); filter: blur(10px); transform: translateX(-120%) rotate(16deg); opacity: 0; }
+  .btnfx-shimmer:hover::before { animation: btnfx-shimmer-run 900ms cubic-bezier(.17,.67,.27,.99) forwards; }
+  .btnfx-shimmer:hover::after  { animation: btnfx-shimmer-run 1100ms cubic-bezier(.17,.67,.27,.99) forwards; }
+  @keyframes btnfx-shimmer-run {
+    0%   { transform: translateX(-120%) rotate(16deg); opacity: 0; }
+    15%  { opacity: .9; }
+    50%  { opacity: 1; }
+    85%  { opacity: .85; }
+    100% { transform: translateX(220%) rotate(16deg); opacity: 0; }
+  }
+
+  /* 2) Glow — аккуратный ореол с тонким обводом */
+  .btnfx-glow { position: relative; }
+  .btnfx-glow::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; opacity: 0; transform: scale(.985); box-shadow: 0 0 0 0 var(--accent-shadow), 0 0 0 1px transparent; transition: opacity .28s ease, box-shadow .35s ease, transform .35s ease; }
+  .btnfx-glow:hover::after { opacity: 1; transform: scale(1); box-shadow: 0 10px 22px var(--accent-shadow), 0 0 0 1px var(--color-accent); }
+
+  /* 3) Border Draw — «прорисовка» рамки по периметру */
+  .btnfx-border-sweep { position: relative; }
+  .btnfx-border-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(var(--color-accent), var(--color-accent)) top left / 0 2px no-repeat,
+      linear-gradient(var(--color-accent), var(--color-accent)) top right / 2px 0 no-repeat,
+      linear-gradient(var(--color-accent), var(--color-accent)) bottom right / 0 2px no-repeat,
+      linear-gradient(var(--color-accent), var(--color-accent)) bottom left / 2px 0 no-repeat;
+    transition: background-size .9s ease;
+    opacity: .9;
+    pointer-events: none;
+  }
+  .btnfx-border-sweep:hover::after {
+    background-size:
+      100% 2px,
+      2px 100%,
+      100% 2px,
+      2px 100%;
+  }
+
+  /* 4) Underline Swipe (подчёркивание) */
+  .btnfx-underline { position: relative; }
+  .btnfx-underline::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; opacity: .9; }
+  .btnfx-underline:hover::after { transform: scaleX(1); }
+
+  /* 5) Pulse Ring — мягкое импульсное кольцо */
+  .btnfx-ripple { position: relative; overflow: visible; }
+  .btnfx-ripple::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; border: 0 solid var(--color-accent); opacity: 0; pointer-events: none; }
+  .btnfx-ripple:hover::after { animation: btnfx-pulse-ring .9s ease-out forwards; }
+  @keyframes btnfx-pulse-ring { 0% { border-width: 0; opacity: .55; } 70% { border-width: 10px; opacity: .15; } 100% { border-width: 14px; opacity: 0; } }
+
+  /* 6) Lift Glow — лёгкое поднятие с внутренним бликом */
+  .btnfx-tilt { position: relative; transition: transform .25s ease; }
+  .btnfx-tilt::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0)); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+  .btnfx-tilt:hover { transform: translateY(-2px); }
+  .btnfx-tilt:hover::after { opacity: 1; }
+
+  /* 7) Shadow Morph — плавное изменение тени с подъёмом */
+  .btnfx-shadow-shift { transition: filter .28s ease, transform .2s ease; }
+  .btnfx-shadow-shift:hover { filter: drop-shadow(0 10px 16px rgba(0,0,0,.35)); transform: translateY(-2px); }
+
+  /* 8) Pop — более гладкий «пружинящий» скейл */
+  .btnfx-pop { will-change: transform; }
+  .btnfx-pop:hover { animation: btnfx-pop-bounce .28s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes btnfx-pop-bounce { 0% { transform: scale(1); } 55% { transform: scale(1.04); } 100% { transform: scale(1.02); } }
+
+  /* 9) Accent Wash — аккуратная внутренняя подсветка акцентом */
+  .btnfx-hue { position: relative; }
+  .btnfx-hue::after { content: ''; position: absolute; inset: 2px; border-radius: inherit; background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--color-accent) 28%, transparent) 0%, transparent 60%); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+  .btnfx-hue:hover::after { opacity: 1; }
+
+  /* 10) Sheen — мягкий внутренний диагональный блик */
+  .btnfx-sheen { position: relative; overflow: hidden; }
+  .btnfx-sheen::before { content: ''; position: absolute; inset: -25% -20%; background: linear-gradient(22deg, transparent 45%, rgba(255,255,255,.18) 50%, transparent 55%); transform: translateX(-120%) rotate(10deg); opacity: 0; }
+  .btnfx-sheen:hover::before { animation: btnfx-sheen-slide .95s ease forwards; }
+  @keyframes btnfx-sheen-slide {
+    0%   { transform: translateX(-120%) rotate(10deg); opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { transform: translateX(120%) rotate(10deg); opacity: 0; }
+  }
+
+  /* Уважение предпочтений reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .btnfx-shimmer::before,
+    .btnfx-shimmer::after,
+    .btnfx-sheen::before,
+    .btnfx-border-sweep::after,
+    .btnfx-ripple::after { animation: none !important; }
+    .btnfx-glow::after,
+    .btnfx-underline::after,
+    .btnfx-tilt,
+    .btnfx-shadow-shift,
+    .btnfx-pop,
+    .btnfx-hue::after { transition: none !important; }
+  }
+}
+
+/* ==========================================================================
+   9. СТИЛИ ДЛЯ БОЛЬШОГО МОДАЛЬНОГО ОКНА БАЗЫ ДАННЫХ
+   ========================================================================== */
+
+/* Улучшенные стили для модального окна с большой таблицей */
+.modal-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.modal-content th {
+  background-color: var(--color-bg-card);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.modal-content td {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+/* Стили для скролла в таблице */
+.modal-content .overflow-auto {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-light) var(--color-bg);
+}
+
+.modal-content .overflow-auto::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.modal-content .overflow-auto::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+.modal-content .overflow-auto::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-light);
+  border-radius: var(--radius-sm);
+}
+
+.modal-content .overflow-auto::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-accent);
+}
+
+/* Липкий заголовок таблицы */
+.modal-content thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Улучшенные select в заголовках */
+.modal-content thead select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+  padding-right: 28px;
+}
+
+/* Дополнительные стили для select в модальном окне */
+.modal-content select {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text-main) !important;
+  border-color: var(--color-border) !important;
+}
+
+.modal-content select option {
+  background-color: var(--color-bg-light) !important;
+  color: var(--color-text-main) !important;
+}
+

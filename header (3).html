@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARHITEKTOR CRM</title>
+    <!-- Подключаем шрифты и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- Исходный CSS из index.css --- */
+        :root {
+            --font-body: 'Inter', sans-serif; /* Шрифт для основного текста */
+            --font-heading: 'Oswald', sans-serif; /* Шрифт для заголовков */
+
+            /* CSS-переменные для тёмной темы (по умолчанию) */
+            --color-bg: #1a1a1a; /* Фон страницы */
+            --color-bg-card: #1e1e1e; /* Фон карточек, окон */
+            --color-text-main: #ffffffde; /* Основной цвет текста */
+            --color-text-second: #8a8a8ad9; /* Подсветленный цвет текста */
+            --color-accent: #ffd700; /* Основной акцентный цвет (золотой) */
+            --shadow-main: 0 12px 12px rgb(0 0 0 / 40%); /* тень для окон */
+            --border: 1px solid #333333; /* обводка для окон */
+            --border-card: 20px; /* скругления */
+            --border-input: 15px; /* скругления для полей ввода */
+            --border-button: 12px; /* скругления для кнопок */
+        
+            --card-padding: 25px; /* отступы внутри карточек и окон */
+            --margin-card: 30px; /* отступы между карточками и окнами */
+            --size-text-h1: 1.5rem; /* размер шрифта заголовка h1 */
+            --weight-text-h1: 600; /* толщина шрифта заголовка h1 */
+            --size-text-h2: 1.2rem; /* размер шрифта заголовка h2 */
+            --weight-text-h2: 500; /* толщина шрифта заголовка h2 */
+        }
+
+        /* Автоматическое переключение на светлую тему */
+        @media (prefers-color-scheme: light) {
+            :root {
+                --color-bg: #fff; /* Фон страницы */
+                --color-bg-card: #f9f9f9; /* Фон карточек, окон */
+                --color-text-main: #213547; /* Основной цвет текста */
+                --color-text-second: #5e5e5e; /* Подсветленный цвет текста */
+                --color-accent: #8c6e63; /* Кофейный цвет для светлой темы */
+                --shadow-main: 0 6px 18px #0000001a; /* тень для окон */
+                --border: 1px solid #00000014; /* обводка для окон */
+            }
+        }
+
+        body {
+            background-color: var(--color-bg);
+            font-family: var(--font-body);
+            color: var(--color-text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            /* ИЗМЕНЕНО: Более надежный способ центрирования контента по вертикали и горизонтали */
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden; /* Предотвращаем горизонтальный скролл из-за анимации */
+        }
+        
+        .main-container {
+            width: 70vw; /* ширина контейнера */
+            min-width: 840px; /* минимальная ширина */
+            max-width: 1400px; /* максимальная ширина */
+            margin-left: auto;
+            margin-right: auto;
+            padding-block: 50px; /* отступы по вертикали */
+            padding-left: 40px; /* отступ слева */
+            padding-right: 40px; /* отступ справа */
+            box-sizing: border-box; /* учитываем отступы в ширину */
+            overflow: hidden; /* предотвращаем выход контента за границы */
+            font-family: var(--font-body); /* используем переменную шрифта */
+            position: relative; /* для абсолютного позиционирования внутри */
+            top: 0; /* убираем смещение вниз */
+            margin-top: min(80px); /* отступ под шапкой (50px шапка + 20px зазор) */
+            align-self: flex-start; /* размещаем контейнер вверху */
+            justify-self: flex-start; /* размещаем контейнер влево */
+        }
+        .card {
+            background: var(--color-bg-card); /* фон карточки */
+            border: var(--border); /* обводка карточки */
+            border-radius: var(--border-card); /* скругления */
+            box-shadow: var(--shadow-main); /* тень */
+            padding: var(--card-padding); /* отступы внутри */
+            color: var(--color-text-main); /* цвет текста */
+            margin-bottom: var(--margin-card); /* отступ снизу между карточками */
+            position: relative; /* Для позиционирования иконки */
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--color-text-main);
+            margin-top: 0;
+            font-weight: 600;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--margin-card);
+            gap: 20px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-text-second);
+            white-space: nowrap;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .card-header .anketa-id {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--color-text-second);
+        }
+        
+        .client-data-grid {
+            display: grid;
+            grid-template-columns: max-content 1fr auto;
+            gap: 15px 20px;
+            align-items: center;
+        }
+
+        .client-data-grid .label {
+            color: var(--color-text-second);
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        .client-data-grid .value {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .copy-icon {
+            color: var(--color-text-second);
+            cursor: pointer;
+            transition: color 0.2s ease;
+            font-size: 1.2rem;
+        }
+        .copy-icon:hover {
+            color: var(--color-text-main);
+        }
+
+        .notebook-section {
+            margin-top: var(--margin-card);
+        }
+        
+        .notebook-section h3 {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text-second);
+        }
+
+        .notebook {
+            width: 100%;
+            min-height: 110px;
+            border-radius: var(--border-input);
+            background: var(--color-bg);
+            color: var(--color-text-main);
+            padding: 15px;
+            border: 1px solid #333;
+            resize: vertical;
+            box-sizing: border-box;
+            font-size: 1rem;
+            font-family: var(--font-body);
+        }
+        
+        /* --- ОБЩИЙ СТИЛЬ ДЛЯ КНОПОК --- */
+        .btn {
+            background: #2a2a2a;
+            border: 1px solid #3c3c3c;
+            color: var(--color-text-main);
+            padding: 12px;
+            border-radius: var(--border-button);
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #3c3c3c;
+        }
+        
+        .btn.btn-cancel:hover {
+             background-color: #4d2a2a;
+        }
+
+        .actions-card .btn-primary {
+            background: transparent;
+            border: 2px solid var(--color-accent);
+            color: var(--color-accent);
+            padding: 15px;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .actions-card .btn-primary:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .bottom-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .bottom-actions-grid .btn {
+            background-color: #252525;
+        }
+        
+        .btn i {
+            color: var(--color-text-second);
+        }
+        
+        .btn-primary i {
+            color: var(--color-accent);
+        }
+
+        /* Стили для переключателя */
+        .page-switcher {
+            display: flex;
+            justify-content: center;
+            background-color: #2a2a2a;
+            border: 1px solid #3c3c3c;
+            border-radius: var(--border-button);
+            padding: 5px;
+            width: fit-content;
+            margin-left: 20px;
+        }
+        .switcher-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-text-second);
+            padding: 2px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .switcher-btn.active {
+            background: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+        }
+
+        /* --- Общие стили для модальных окон --- */
+        #upload-icon {
+            font-size: 1.5rem;
+            color: var(--color-text-second);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        #upload-icon:hover {
+            color: var(--color-accent);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: var(--color-bg-card);
+            padding: 30px;
+            border-radius: var(--border-card);
+            border: var(--border);
+            width: 90%;
+            max-width: 550px;
+            text-align: left;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            box-shadow: var(--shadow-main);
+        }
+        .modal-overlay.visible .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+            text-align: center;
+            font-size: var(--size-text-h2);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--color-text-second);
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+        .close-modal:hover {
+            color: var(--color-text-main);
+        }
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .modal-actions .btn-primary {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+        .modal-actions .btn-primary:hover {
+            background: #e6c300;
+            border-color: #e6c300;
+        }
+        
+        .modal-actions .btn-cancel {
+            background-color: #252525;
+        }
+
+        .modal-actions .btn-cancel:hover {
+             background-color: #4d2a2a;
+        }
+
+
+        /* --- Стили для модального окна "Перезвон" --- */
+        .callback-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .calendar-container h4, .time-container h4 {
+            margin: 0 0 15px 0;
+            font-size: 1rem;
+            color: var(--color-text-second);
+            font-weight: 500;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .calendar-header button {
+            background: none;
+            border: none;
+            color: var(--color-text-second);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+        .calendar-grid div {
+            padding: 8px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .calendar-grid .day-name {
+            color: var(--color-text-second);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: default;
+        }
+        .calendar-grid .day:not(.other-month):hover {
+            background-color: #333;
+        }
+        .calendar-grid .day.selected {
+            background-color: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+        .calendar-grid .day.other-month {
+            color: #555;
+            cursor: default;
+        }
+         .calendar-grid .day.today {
+            border: 1px solid var(--color-accent);
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .time-slot {
+            padding: 10px;
+            text-align: center;
+            background-color: #2a2a2a;
+            border: 1px solid #3c3c3c;
+            border-radius: var(--border-button);
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .time-slot:hover {
+            background-color: #333;
+        }
+        .time-slot.selected {
+            background-color: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+            border-color: var(--color-accent);
+        }
+        .modal-notes {
+            margin-top: 20px;
+        }
+        .modal-notes h4 {
+             margin: 0 0 10px 0;
+            font-size: 1rem;
+            color: var(--color-text-second);
+            font-weight: 500;
+        }
+        .modal-textarea {
+             width: 100%;
+            min-height: 80px;
+        }
+
+        /* --- Стили для модального окна "Передать" --- */
+        .search-user-input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--color-bg);
+            border: 1px solid #333;
+            border-radius: var(--border-input);
+            color: var(--color-text-main);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .user-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #333;
+            border-radius: var(--border-input);
+            padding: 5px;
+        }
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .user-item:hover {
+            background-color: #2a2a2a;
+        }
+        .user-item.selected {
+            background-color: var(--color-accent);
+            color: #1a1a1a;
+        }
+        .user-item.selected .user-role, .user-item.selected i {
+             color: #1a1a1a;
+        }
+        .user-item i {
+            font-size: 1.5rem;
+            color: var(--color-text-second);
+        }
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .user-name {
+            font-weight: 600;
+        }
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--color-text-second);
+        }
+
+        /* --- Стили для окна входа --- */
+        .login-card {
+            background: var(--color-bg-card);
+            padding: 40px;
+            border-radius: var(--border-card);
+            border: var(--border);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-main);
+            transform: scale(1); /* Ensure it is visible correctly */
+        }
+
+        .login-card h3 {
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+            font-size: var(--size-text-h2);
+        }
+
+        .login-form .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-bg);
+            border: 1px solid #333;
+            border-radius: var(--border-input);
+            color: var(--color-text-main);
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+        }
+
+        .login-form .btn-login {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            margin-top: 10px;
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+        .login-form .btn-login:hover {
+            background: #e6c300;
+            border-color: #e6c300;
+        }
+
+        /* Стили анимации смены карточки */
+        .card-slide-out {
+            animation: slideOut 0.25s ease-in forwards;
+        }
+        .card-slide-in {
+            animation: slideIn 0.25s ease-out forwards;
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(-50px); opacity: 0; }
+        }
+        @keyframes slideIn {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* --- ИЗМЕНЕННЫЕ СТИЛИ ШАПКИ --- */
+        .site-header {
+            position: fixed;
+            top: min(30px, 10vh);
+            left: 0; right: 0;
+            z-index: 999; /* Убеждаемся, что шапка поверх контента */
+            width: 100%;
+            pointer-events: none;
+        }
+        
+        /* Распорка, чтобы контент не залезал под шапку */
+        .site-header-spacer {
+            height: 110px; /* Увеличена высота для компенсации шапки */
+            width: 100%;
+            display: block;
+        }
+
+        .site-header .container {
+             max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+            box-sizing: border-box;
+        }
+        
+        /* Используем Grid для 3-колоночной структуры: Лого | Навигация | Действия */
+        .header-bar {
+            pointer-events: auto;
+            padding: 10px;
+            background: var(--color-bg-card);
+            border-radius: var(--border-card);
+            border: var(--border);
+            box-shadow: var(--shadow-main);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            
+            display: grid;
+            grid-template-columns: auto 1fr auto; /* Лого | Навигация (занимает все место) | Действия */
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .left,
+        .brand,
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-dot {
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            border-radius: 50%;
+            box-shadow: var(--shadow-main);
+        }
+        .brand-text, .brand-title {
+            font-weight: 700;
+            color: var(--color-accent);
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+        
+        /* Навигация теперь является центральным элементом */
+        .nav {
+             display: flex;
+             justify-content: center; /* Центрируем .nav-links внутри .nav */
+        }
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .nav a, .nav-item {
+            color: var(--color-text-second);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s, color 0.2s, transform 0.2s ease-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .nav a:hover, .nav-item:hover {
+            color: var(--color-text-main);
+            background: rgba(255,255,255,0.02);
+        }
+        .nav a svg, .nav-item svg {
+            display: inline-block;
+            vertical-align: middle;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .icon-btn svg {
+            font-size: 1.05rem;
+            vertical-align: middle;
+        }
+        .profile-pill .avatar { display:inline-flex; align-items:center; justify-content:center; }
+        
+        .icon-btn {
+            background: var(--color-bg-card);
+            border: var(--border);
+            padding: 4px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+        }
+        .profile-pill {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.05);
+            padding: 4px 20px;
+            border-radius: 999px;
+            border: var(--border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--color-text-second);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+        }
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .profile-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+        }
+        .profile-sub {
+            font-size: 0.7rem;
+            color: var(--color-text-second);
+        }
+
+        /* Скрытие текста на маленьких экранах */
+        .nav-text {
+            display: inline-block; /* Показываем текст по умолчанию */
+        }
+        @media (max-width: 1200px) {
+            .nav-text {
+                display: none; /* Скрываем текст, оставляем только иконки */
+            }
+        }
+        
+        /* Логика для мобильного меню-бургера */
+        .nav-toggle {
+            display: none; /* Скрыто на десктопе */
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--color-text-main);
+        }
+        @media (max-width: 900px) {
+            .header-bar {
+                 display: flex; /* Возвращаем flex для мобильных */
+                 justify-content: space-between;
+                 width: calc(100% - 24px);
+            }
+            .nav { display: none; } /* Скрываем основную навигацию */
+            .nav-toggle { display: inline-flex; } /* Показываем бургер */
+            .brand-title { font-size: 1rem; }
+        }
+
+
+    </style>
+</head>
+<body>
+    
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="container">
+             <!-- ИЗМЕНЕНА СТРУКТУРА: nav вынесен как отдельный элемент для центрирования -->
+            <div class="header-bar">
+                <div class="left">
+                    <div class="brand">
+                        <div class="logo-dot"></div>
+                        <span class="brand-text">ARHITEKTOR</span>
+                        <span class="brand-title">CRM</span>
+                    </div>
+                </div>
+
+                <nav class="nav">
+                    <div class="nav-links">
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span class="nav-text">Главная</span>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-phone"></i>
+                            <span class="nav-text">Звонить</span>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-microchip"></i>
+                            <span class="nav-text">Анализ ИИ</span>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="nav-text">Статистика</span>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-users-cog"></i>
+                            <span class="nav-text">Менеджеры</span>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="nav-text">Профиль</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <div class="right-actions">
+                    <button class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <button class="icon-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div class="profile-pill">
+                        <div class="avatar">А</div>
+                        <div class="profile-info">
+                            <span class="profile-name">Admin</span>
+                            <span class="profile-sub">ADMIN</span>
+                        </div>
+                    </div>
+                    <button class="nav-toggle">
+                         <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="site-header-spacer"></div>
+
+    <!-- Окно входа -->
+    <div id="login-modal" class="modal-overlay visible">
+        <div class="login-card">
+            <h3>ВХОД В СИСТЕМУ</h3>
+            <form class="login-form" onsubmit="return false;">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Логин" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Пароль" required>
+                </div>
+                <button type="button" id="login-btn" class="btn btn-login">ВОЙТИ</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="main-container" style="display: none; opacity: 0;">
+        <!-- Контент страницы "Пробив" -->
+        <div id="probiv-page" class="page-content">
+            <div id="probiv-data-card" class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user"></i> ДАННЫЕ КЛИЕНТА</h2>
+                     <div class="page-switcher">
+                        <button class="switcher-btn active" data-page="probiv">Пробив</button>
+                        <button class="switcher-btn" data-page="baza">БАЗА</button>
+                    </div>
+                    <div class="header-controls">
+                        <span id="anketa-counter" class="anketa-id">АНКЕТА: 0 / 0</span>
+                        <i id="upload-icon" class="fas fa-upload" title="Загрузить HTML файл"></i>
+                    </div>
+                </div>
+                <div id="probiv-data-grid" class="client-data-grid">
+                    <!-- Data rows will be populated by JS -->
+                    <div class="label">ФИО:</div>
+                    <div class="value">Данные не загружены</div>
+                    <i class="far fa-copy copy-icon"></i>
+                </div>
+
+                <div class="notebook-section">
+                    <h3><i class="fas fa-pencil-alt"></i> БЛОКНОТ</h3>
+                    <textarea class="notebook" placeholder="Ваши заметки по клиенту здесь..."></textarea>
+                </div>
+            </div>
+
+            <!-- Карточка с действиями -->
+            <div class="card actions-card">
+                <button class="btn btn-primary">
+                    <i class="fas fa-phone-volume"></i> ИНИЦИИРОВАТЬ ЗВОНОК
+                </button>
+                <div class="actions-grid">
+                    <button id="next-client-btn" class="btn"><i class="fas fa-phone-slash"></i> НЕ ДОЗВОН</button>
+                    <button class="btn"><i class="fas fa-robot"></i> АВТООТВЕТЧИК</button>
+                    <button class="btn"><i class="fas fa-times-circle"></i> НЕ ДОЖАЛ</button>
+                    <button class="btn"><i class="fas fa-check-circle"></i> 3Х ЛИЦА</button>
+                    <button class="btn"><i class="fas fa-user-friends"></i> ДРУГОЙ ЧЕЛОВЕК</button>
+                    <button class="btn js-callback-btn"><i class="fas fa-history"></i> ПЕРЕЗВОН</button>
+                    <button class="btn js-transfer-btn"><i class="fas fa-share-square"></i> ПЕРЕДАТЬ</button>
+                    <button class="btn"><i class="fas fa-microphone-alt-slash"></i> ВЗЯЛ ДОК</button>
+                </div>
+                <div class="bottom-actions-grid">
+                    <button class="btn">Прибыть</button>
+                    <button class="btn">Положительно</button>
+                    <button class="btn">Без фильтра</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Контент страницы "БАЗА" (скрыт по умолчанию) -->
+        <div id="baza-page" class="page-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                     <h2><i class="fas fa-database"></i> ДАННЫЕ КЛИЕНТА</h2>
+                     <div class="page-switcher">
+                        <button class="switcher-btn" data-page="probiv">Пробив</button>
+                        <button class="switcher-btn active" data-page="baza">БАЗА</button>
+                    </div>
+                    <div class="header-controls">
+                        <span class="anketa-id">АНКЕТА: 102 / 500</span>
+                    </div>
+                </div>
+                <div class="client-data-grid">
+                    <!-- Data rows -->
+                    <div class="label">ФИО:</div>
+                    <div class="value">Петров Иван Сидорович</div>
+                    <i class="far fa-copy copy-icon"></i>
+                    
+                    <div class="label">Дата рождения:</div>
+                    <div class="value">15.03.1980</div>
+                    <i class="far fa-copy copy-icon"></i>
+
+                    <div class="label">Адрес:</div>
+                    <div class="value">г. Санкт-Петербург, Невский пр., д. 50, кв. 15</div>
+                     <i class="far fa-copy copy-icon"></i>
+
+                    <div class="label">Телефон:</div>
+                    <div class="value">78125553535</div>
+                    <i class="far fa-copy copy-icon"></i>
+                </div>
+                <div class="notebook-section">
+                    <h3><i class="fas fa-pencil-alt"></i> БЛОКНОТ</h3>
+                    <textarea class="notebook" placeholder="Ваши заметки по клиенту здесь..."></textarea>
+                </div>
+            </div>
+            <!-- Карточка с действиями -->
+            <div class="card actions-card">
+                <button class="btn btn-primary">
+                    <i class="fas fa-phone-volume"></i> ИНИЦИИРОВАТЬ ЗВОНОК
+                </button>
+                <div class="actions-grid">
+                    <button class="btn"><i class="fas fa-phone-slash"></i> НЕ ДОЗВОН</button>
+                    <button class="btn"><i class="fas fa-robot"></i> АВТООТВЕТЧИК</button>
+                    <button class="btn"><i class="fas fa-times-circle"></i> НЕ ДОЖАЛ</button>
+                    <button class="btn"><i class="fas fa-check-circle"></i> 3Х ЛИЦА</button>
+                    <button class="btn"><i class="fas fa-user-friends"></i> ДРУГОЙ ЧЕЛОВЕК</button>
+                    <button class="btn js-callback-btn"><i class="fas fa-history"></i> ПЕРЕЗВОН</button>
+                    <button class="btn js-transfer-btn"><i class="fas fa-share-square"></i> ПЕРЕДАТЬ</button>
+                    <button class="btn"><i class="fas fa-microphone-alt-slash"></i> ВЗЯЛ ДОК</button>
+                </div>
+                <div class="bottom-actions-grid">
+                    <button class="btn">Прибыть</button>
+                    <button class="btn">Положительно</button>
+                    <button class="btn">Без фильтра</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для загрузки файла -->
+    <div id="upload-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px; text-align:center;">
+            <span class="close-modal">&times;</span>
+            <h3>Загрузить HTML отчет</h3>
+            <div id="file-upload-area" style="border: 2px dashed #444; border-radius: var(--border-input); padding: 40px 20px; cursor: pointer; transition: background-color 0.2s, border-color 0.2s;">
+                <p>Перетащите файл сюда или нажмите для выбора</p>
+            </div>
+            <input type="file" id="file-input" accept=".html" style="display: none;">
+        </div>
+    </div>
+
+    <!-- Модальное окно "Перезвон" -->
+    <div id="callback-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>УКАЖИТЕ ДАТУ И ВРЕМЯ ДЛЯ ПЕРЕЗВОНА</h3>
+            <div class="callback-container">
+                <div class="calendar-container">
+                    <h4>Дата</h4>
+                    <div class="calendar-header">
+                        <button id="prev-month-btn"><i class="fas fa-chevron-left"></i></button>
+                        <span id="month-year-label"></span>
+                        <button id="next-month-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Дни календаря будут здесь -->
+                    </div>
+                </div>
+                <div class="time-container">
+                    <h4>Время</h4>
+                    <div class="time-grid" id="time-grid">
+                        <!-- Временные слоты будут здесь -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-notes">
+                <h4>Заметки</h4>
+                <textarea class="notebook modal-textarea" placeholder="Добавьте заметку..."></textarea>
+            </div>
+            <div class="modal-actions">
+                 <button class="btn btn-cancel">Отменить</button>
+                 <button class="btn btn-primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно "Передать" -->
+    <div id="transfer-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>ПЕРЕДАТЬ ДРУГОМУ ПОЛЬЗОВАТЕЛЮ</h3>
+            <input type="search" id="user-search-input" class="search-user-input" placeholder="Поиск пользователя...">
+            <div class="user-list" id="user-list">
+                <!-- Список пользователей будет здесь -->
+            </div>
+             <div class="modal-notes">
+                <h4>Сопроводительный текст</h4>
+                <textarea class="notebook modal-textarea" placeholder="Введите ваше сообщение..."></textarea>
+            </div>
+            <div class="modal-actions">
+                 <button class="btn btn-cancel">Отменить</button>
+                 <button class="btn btn-primary">Передать</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Глобальные переменные для хранения данных
+        let parsedClients = [];
+        let currentClientIndex = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Логика для окна входа ---
+            const loginModal = document.getElementById('login-modal');
+            const mainContainer = document.querySelector('.main-container');
+            const loginBtn = document.getElementById('login-btn');
+
+            if (loginBtn) {
+                loginBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Здесь должна быть проверка логина и пароля
+                    // Для демонстрации, мы просто скрываем окно входа
+                    loginModal.classList.remove('visible');
+                    
+                    setTimeout(() => {
+                        mainContainer.style.display = 'block';
+                         setTimeout(() => {
+                            mainContainer.style.opacity = '1';
+                         }, 20);
+                    }, 300); // Ждем завершения анимации исчезновения
+                });
+            }
+
+            // --- Логика переключателя страниц ---
+            document.body.addEventListener('click', (e) => {
+                if (e.target.matches('.switcher-btn')) {
+                    const btn = e.target;
+                    if (btn.classList.contains('active')) return;
+
+                    const targetPageId = btn.dataset.page + '-page';
+
+                    // Update ALL switcher buttons
+                    document.querySelectorAll('.switcher-btn').forEach(b => {
+                        b.classList.remove('active');
+                        if (b.dataset.page === btn.dataset.page) {
+                            b.classList.add('active');
+                        }
+                    });
+
+                    const pages = document.querySelectorAll('.page-content');
+                    const activePage = Array.from(pages).find(p => p.style.display !== 'none');
+
+                    if (activePage) {
+                         activePage.style.transition = 'opacity 0.15s ease-out';
+                         activePage.style.opacity = '0';
+                         setTimeout(() => {
+                            activePage.style.display = 'none';
+                         }, 150);
+                    }
+                    
+                    const targetPage = document.getElementById(targetPageId);
+                    if (targetPage) {
+                        setTimeout(() => {
+                            targetPage.style.display = 'block';
+                            targetPage.style.opacity = '0';
+                            setTimeout(() => {
+                                targetPage.style.transition = 'opacity 0.15s ease-in';
+                                targetPage.style.opacity = '1';
+                            }, 20);
+                        }, 150);
+                    }
+                }
+            });
+
+
+            // --- Логика для модального окна загрузки ---
+            const uploadIcon = document.getElementById('upload-icon');
+            const uploadModal = document.getElementById('upload-modal');
+            const fileUploadArea = document.getElementById('file-upload-area');
+            const fileInput = document.getElementById('file-input');
+
+            if(uploadIcon) { 
+                 uploadIcon.addEventListener('click', () => uploadModal.classList.add('visible'));
+            }
+            
+            // --- Общая логика для всех модальных окон ---
+            function setupModal(buttonSelector, modalId) {
+                const modal = document.getElementById(modalId);
+                if (!modal) return;
+
+                const openButtons = document.querySelectorAll(buttonSelector);
+                const closeButtons = modal.querySelectorAll('.close-modal, .btn-cancel');
+
+                openButtons.forEach(btn => {
+                    btn.addEventListener('click', () => modal.classList.add('visible'));
+                });
+
+                closeButtons.forEach(btn => {
+                    btn.addEventListener('click', () => modal.classList.remove('visible'));
+                });
+                
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.classList.remove('visible');
+                });
+            }
+
+            setupModal('#upload-icon', 'upload-modal');
+            setupModal('.js-callback-btn', 'callback-modal');
+            setupModal('.js-transfer-btn', 'transfer-modal');
+
+            // Drag and drop events for upload
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, () => fileUploadArea.classList.add('dragover'), false);
+            });
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, () => fileUploadArea.classList.remove('dragover'), false);
+            });
+            fileUploadArea.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }, false);
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+            function handleFiles(files) {
+                const file = files[0];
+                if (file && file.type === 'text/html') {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        parseAndDisplayHTML(e.target.result);
+                        uploadModal.classList.remove('visible');
+                    };
+                    reader.readAsText(file);
+                } else {
+                    // Use a custom modal instead of alert
+                    const messageBox = document.createElement('div');
+                    messageBox.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px;background-color:#333;color:#fff;border-radius:10px;z-index:1001;box-shadow:0 0 10px rgba(0,0,0,0.5);";
+                    messageBox.innerHTML = "Пожалуйста, выберите HTML файл.";
+                    document.body.appendChild(messageBox);
+                    setTimeout(() => messageBox.remove(), 2000);
+                }
+            }
+            
+            function toTitleCase(str) {
+                if (!str) return '';
+                return str.toLowerCase().split(' ').map(function(word) {
+                    return (word.charAt(0).toUpperCase() + word.slice(1));
+                }).join(' ');
+            }
+
+            function parseAndDisplayHTML(htmlString) {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlString, 'text/html');
+                const personCards = doc.querySelectorAll('.person-card');
+                
+                if (personCards.length === 0) {
+                    const messageBox = document.createElement('div');
+                    messageBox.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px;background-color:#333;color:#fff;border-radius:10px;z-index:1001;box-shadow:0 0 10px rgba(0,0,0,0.5);";
+                    messageBox.innerHTML = "Анкеты клиентов не найдены в файле.";
+                    document.body.appendChild(messageBox);
+                    setTimeout(() => messageBox.remove(), 2000);
+                    return;
+                }
+
+                parsedClients = []; // Очищаем старые данные
+                personCards.forEach(card => {
+                    const clientData = {};
+                    const nameElement = card.querySelector('.card-header h3');
+                    if (nameElement) {
+                        clientData['ФИО'] = toTitleCase(nameElement.textContent.trim());
+                    }
+
+                    const infoItems = card.querySelectorAll('.info-item');
+                    infoItems.forEach(item => {
+                        const label = item.querySelector('strong')?.textContent.trim();
+                        const value = item.querySelector('span')?.textContent.trim();
+                        if (label && value && value !== 'не указано' && label !== 'Город' && label !== 'Пол') {
+                            clientData[label] = value;
+                        }
+                    });
+                    parsedClients.push(clientData);
+                });
+                
+                currentClientIndex = 0;
+                displayClientData(currentClientIndex, true);
+            }
+
+            function displayClientData(index, isInitial = false) {
+                if (index < 0 || index >= parsedClients.length) return;
+
+                const dataCard = document.getElementById('probiv-data-card');
+                const dataGrid = document.getElementById('probiv-data-grid');
+                
+                const updateContent = () => {
+                    const client = parsedClients[index];
+                    const anketaCounter = document.getElementById('anketa-counter');
+                    anketaCounter.textContent = `АНКЕТА: ${index + 1} / ${parsedClients.length}`;
+
+                    let newGridHtml = '';
+                    
+                    const createRow = (label, value) => {
+                        return `<div class="label">${label}:</div>
+                                <div class="value">${value}</div>
+                                <i class="far fa-copy copy-icon"></i>`;
+                    }
+                    
+                    newGridHtml += createRow('ФИО', client['ФИО'] || 'Нет данных');
+                    
+                    for (const [key, value] of Object.entries(client)) {
+                        if (key !== 'ФИО') {
+                             newGridHtml += createRow(key, value);
+                        }
+                    }
+                    dataGrid.innerHTML = newGridHtml;
+                }
+
+                if (isInitial) {
+                    updateContent();
+                } else {
+                     dataCard.classList.add('card-slide-out');
+                     
+                     dataCard.addEventListener('animationend', () => {
+                         updateContent();
+                         dataCard.classList.remove('card-slide-out');
+                         dataCard.classList.add('card-slide-in');
+
+                         dataCard.addEventListener('animationend', () => {
+                             dataCard.classList.remove('card-slide-in');
+                         }, { once: true });
+
+                     }, { once: true });
+                }
+            }
+
+            // Кнопка "Не дозвон" для переключения
+            const nextClientBtn = document.getElementById('next-client-btn');
+            if(nextClientBtn) {
+                nextClientBtn.addEventListener('click', () => {
+                    if (parsedClients.length === 0) {
+                        const messageBox = document.createElement('div');
+                        messageBox.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px;background-color:#333;color:#fff;border-radius:10px;z-index:1001;box-shadow:0 0 10px rgba(0,0,0,0.5);";
+                        messageBox.innerHTML = "Сначала загрузите файл с данными.";
+                        document.body.appendChild(messageBox);
+                        setTimeout(() => messageBox.remove(), 2000);
+                        return;
+                    }
+                    
+                    if (currentClientIndex < parsedClients.length - 1) {
+                        currentClientIndex++;
+                        displayClientData(currentClientIndex);
+                    } else {
+                        const messageBox = document.createElement('div');
+                        messageBox.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px;background-color:#333;color:#fff;border-radius:10px;z-index:1001;box-shadow:0 0 10px rgba(0,0,0,0.5);";
+                        messageBox.innerHTML = "Это последняя анкета в списке.";
+                        document.body.appendChild(messageBox);
+                        setTimeout(() => messageBox.remove(), 2000);
+                    }
+                });
+            }
+
+            // --- Логика для модального окна "ПЕРЕЗВОН" ---
+            const calendarGrid = document.getElementById('calendar-grid');
+            const monthYearLabel = document.getElementById('month-year-label');
+            const timeGrid = document.getElementById('time-grid');
+            let currentDate = new Date();
+
+            function renderCalendar(date) {
+                calendarGrid.innerHTML = '';
+                const month = date.getMonth();
+                const year = date.getFullYear();
+                
+                monthYearLabel.textContent = date.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+
+                const firstDayOfMonth = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                
+                const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+                dayNames.forEach(name => {
+                    const dayNameEl = document.createElement('div');
+                    dayNameEl.className = 'day-name';
+                    dayNameEl.textContent = name;
+                    calendarGrid.appendChild(dayNameEl);
+                });
+
+                let dayOfWeek = (firstDayOfMonth === 0) ? 6 : firstDayOfMonth - 1; // 0=Mon, 6=Sun
+
+                for (let i = 0; i < dayOfWeek; i++) {
+                     const emptyCell = document.createElement('div');
+                     calendarGrid.appendChild(emptyCell);
+                }
+
+                for (let i = 1; i <= daysInMonth; i++) {
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'day';
+                    dayEl.textContent = i;
+                    dayEl.dataset.date = new Date(year, month, i).toISOString();
+
+                    const today = new Date();
+                    if (i === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                        dayEl.classList.add('today');
+                    }
+
+                    calendarGrid.appendChild(dayEl);
+                }
+            }
+
+            document.getElementById('prev-month-btn').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar(currentDate);
+            });
+            document.getElementById('next-month-btn').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar(currentDate);
+            });
+             calendarGrid.addEventListener('click', (e) => {
+                if (e.target.classList.contains('day') && !e.target.classList.contains('other-month')) {
+                    document.querySelectorAll('.calendar-grid .day').forEach(d => d.classList.remove('selected'));
+                    e.target.classList.add('selected');
+                }
+            });
+
+            // Генерация слотов времени
+            for (let i = 9; i <= 18; i++) {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = `${i}:00`;
+                timeGrid.appendChild(timeSlot);
+            }
+             timeGrid.addEventListener('click', (e) => {
+                if (e.target.classList.contains('time-slot')) {
+                    document.querySelectorAll('.time-grid .time-slot').forEach(t => t.classList.remove('selected'));
+                    e.target.classList.add('selected');
+                }
+            });
+            
+            renderCalendar(currentDate);
+
+            // --- Логика для модального окна "ПЕРЕДАТЬ" ---
+            const users = [
+                { name: 'Иванов Иван', role: 'Старший менеджер' },
+                { name: 'Петров Петр', role: 'Менеджер' },
+                { name: 'Сидорова Анна', role: 'Специалист' },
+                { name: 'Алексеев Дмитрий', role: 'Стажер' },
+                { name: 'Михайлова Ольга', role: 'Руководитель отдела' },
+                { name: 'Смирнов Сергей', role: 'Менеджер' },
+                { name: 'Кузнецова Елена', role: 'Специалист' },
+            ];
+            const userListEl = document.getElementById('user-list');
+            const searchInput = document.getElementById('user-search-input');
+
+            function renderUserList(filter = '') {
+                userListEl.innerHTML = '';
+                const filteredUsers = users.filter(user => user.name.toLowerCase().includes(filter.toLowerCase()));
+
+                filteredUsers.forEach(user => {
+                    const userItem = document.createElement('div');
+                    userItem.className = 'user-item';
+                    userItem.innerHTML = `
+                        <i class="fas fa-user-circle"></i>
+                        <div class="user-info">
+                            <span class="user-name">${user.name}</span>
+                            <span class="user-role">${user.role}</span>
+                        </div>
+                    `;
+                    userListEl.appendChild(userItem);
+                });
+            }
+            
+            searchInput.addEventListener('input', (e) => renderUserList(e.target.value));
+            userListEl.addEventListener('click', (e) => {
+                const targetItem = e.target.closest('.user-item');
+                if (targetItem) {
+                    document.querySelectorAll('.user-list .user-item').forEach(item => item.classList.remove('selected'));
+                    targetItem.classList.add('selected');
+                }
+            });
+
+            renderUserList();
+
+        });
+    </script>
+</body>
+</html>
+
